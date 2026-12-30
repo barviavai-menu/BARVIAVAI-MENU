@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QR Code Tavoli — BAR VIA VAI</title>
+  <style>
+    :root { --bg:#f5f5f4; --card:#fff; --ink:#1c1917; --muted:#57534e; --accent:#b45309; --border:#d6d3d1; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--ink); }
+    .toolbar {
+      position:sticky; top:0; z-index:10; background:#1c1917; color:#fff;
+      padding:14px 18px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
+    }
+    .toolbar-left { display:flex; flex-wrap:wrap; gap:8px; align-items:center; flex:1; }
+    input { padding:9px 12px; border-radius:8px; border:1px solid #57534e; min-width:260px; flex:1; max-width:440px; font-size:14px; }
+    button { padding:9px 14px; border-radius:8px; border:0; font-weight:700; cursor:pointer; font-size:14px; }
+    .btn-update { background:#e7e5e4; color:#1c1917; }
+    .btn-print { background:var(--accent); color:#fff; }
+    .wrap { max-width:1100px; margin:20px auto; padding:0 14px 40px; }
+    .room-title { margin:24px 0 12px; font-size:18px; border-bottom:2px solid var(--border); padding-bottom:6px; }
+    .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; }
+    .qr-card {
+      background:var(--card); border:2px dashed #78716c; border-radius:12px;
+      padding:14px; text-align:center; break-inside:avoid; page-break-inside:avoid;
+    }
+    .brand { font-size:11px; letter-spacing:2px; font-weight:800; color:var(--accent); }
+    .room { font-size:12px; color:var(--muted); margin-top:2px; font-weight:700; }
+    .table-num { font-size:28px; font-weight:900; margin:6px 0 8px; }
+    .qr-card img { width:190px; height:190px; object-fit:contain; display:block; margin:0 auto; }
+    .cta { font-size:12px; font-weight:600; margin-top:8px; }
+    .url-txt { font-size:10px; color:var(--muted); word-break:break-all; margin-top:4px; }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background:#fff; }
+      .toolbar { display:none !important; }
+      .wrap { max-width:none; margin:0; padding:0; }
+      .room-title { break-after:avoid; margin-top:12px; font-size:15px; }
+      .grid { grid-template-columns: repeat(3, 1fr); gap:10px; }
+      .qr-card { padding:10px; border-radius:8px; }
+      .qr-card img { width:155px; height:155px; }
+      .table-num { font-size:22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <strong>BAR VIA VAI — QR</strong>
+      <input id="baseUrl" type="url" value="https://barviavai-menu.github.io/BARVIAVAI-MENU/" />
+      <button class="btn-update" onclick="renderQR()">Aggiorna QR</button>
+    </div>
+    <button class="btn-print" onclick="window.print()">Stampa / Salva PDF</button>
+  </div>
+
+  <div class="wrap" id="output"></div>
+
+  <script>
+    const SALA_MAP = [
+      { sala: "SALA TV", tavoli: ["1", "2", "3", "4"] },
+      { sala: "SALA BIANCA", tavoli: ["5", "6", "7", "8"] },
+      { sala: "SALA FUMO", tavoli: ["9", "10", "11", "12", "13", "14", "15", "16", "17"] },
+      { sala: "BANCONE", tavoli: ["bancone"] }
+    ];
+
+    function normalizeBase(raw) {
+      let u = (raw || "").trim();
+      if (!u.endsWith("/")) u += "/";
+      return u;
+    }
+
+    function renderQR() {
+      const base = normalizeBase(document.getElementById("baseUrl").value);
+      const out = document.getElementById("output");
+      out.innerHTML = "";
+
+      SALA_MAP.forEach(group => {
+        const h2 = document.createElement("h2");
+        h2.className = "room-title";
+        h2.textContent = group.sala;
+        out.appendChild(h2);
+
+        const grid = document.createElement("div");
+        grid.className = "grid";
+
+        group.tavoli.forEach(t => {
+          const target = `${base}?tavolo=${encodeURIComponent(t)}`;
+          const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=6&data=${encodeURIComponent(target)}`;
+          const label = t === "bancone" ? "BANCONE" : `TAVOLO ${t}`;
+
+          const card = document.createElement("div");
+          card.className = "qr-card";
+          card.innerHTML = `
+            <div class="brand">BAR VIA VAI</div>
+            <div class="room">${group.sala}</div>
+            <div class="table-num">${label}</div>
+            <img src="${qrSrc}" alt="QR ${label}" loading="eager" />
+            <div class="cta">Inquadra per ordinare al tavolo</div>
+            <div class="url-txt">${target}</div>
+          `;
+          grid.appendChild(card);
+        });
+
+        out.appendChild(grid);
+      });
+    }
+
+    const params = new URLSearchParams(location.search);
+    if (params.get("base")) document.getElementById("baseUrl").value = params.get("base");
+    renderQR();
+  </script>
+</body>
+</html>
