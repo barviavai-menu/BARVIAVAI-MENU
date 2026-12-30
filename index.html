@@ -360,26 +360,26 @@
     }
 
     function renderQR() {
-      const base = location.origin + location.pathname.replace(/[^/]*$/, "");
-      const out = document.getElementById("qrOutput");
-      out.innerHTML = Object.entries(SALE).map(([sala, tavoli]) => `
-        <h3 style="margin:18px 0 10px;">${sala}</h3>
-        <div class="qr-grid">
-          ${tavoli.map(t => {
-            const target = `${base}?tavolo=${encodeURIComponent(t)}`;
-            const src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=6&data=${encodeURIComponent(target)}`;
-            return `
-              <div class="qr-card">
-                <div style="font-size:11px; font-weight:800; color:var(--accent);">BAR VIA VAI</div>
-                <div style="font-size:20px; font-weight:900;">${t === "bancone" ? "BANCONE" : "TAVOLO " + t}</div>
-                <img src="${src}" alt="QR ${t}" loading="eager" />
-                <div style="font-size:10px; color:var(--muted); word-break:break-all;">${target}</div>
-              </div>
-            `;
-          }).join("")}
-        </div>
-      `).join("");
-    }
+  const base = location.origin + location.pathname.replace(/[^/]*$/, "");
+  const out = document.getElementById("qrOutput");
+  out.innerHTML = Object.entries(SALE).map(([sala, tavoli]) => `
+    <h3 style="margin:18px 0 10px;">${sala}</h3>
+    <div class="qr-grid">
+      ${tavoli.map(t => {
+        const target = `${base}?tavolo=${encodeURIComponent(t)}`;
+        const src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=6&data=${encodeURIComponent(target)}`;
+        return `
+          <div class="qr-card">
+            <div style="font-size:11px; font-weight:800; color:var(--accent);">BAR VIA VAI</div>
+            <div style="font-size:20px; font-weight:900;">${t === "bancone" ? "BANCONE" : "TAVOLO " + t}</div>
+            <img src="${src}" alt="QR ${t}" loading="eager" />
+            <div style="font-size:12px; font-weight:700; color:var(--muted);">Inquadra per ordinare</div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `).join("");
+}
 
     function switchTab(tab) {
       const map = { rooms: "Rooms", staff: "Staff", qr: "QR", menu: "Menu" };
