@@ -3,91 +3,178 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BAR VIA VAI — Sala & Comande Camerieri</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            crema: '#FAF6F0',
-            espresso: '#3B2314',
-            'espresso-dark': '#26150B',
-            oro: '#C59B27',
-            'oro-soft': '#F4ECDA',
-            campari: '#B8332A',
-            bordo: '#E8DFD3',
-          }
-        }
-      }
+  <title>BAR VIA VAI — Area Camerieri</title>
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --card: #FFFFFF;
+      --espresso: #3B2314;
+      --espresso-dark: #26150B;
+      --oro: #C59B27;
+      --oro-soft: #F4ECDA;
+      --campari: #B8332A;
+      --bordo: #E8DFD3;
+      --ok: #166534;
+      --ok-bg: #DCFCE7;
     }
-  </script>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--espresso);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--espresso);
+      color: var(--bg);
+      padding: 14px 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.15);
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h1 { margin: 0; font-size: 22px; letter-spacing: .08em; }
+    .sub { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--oro); margin-top: 2px; }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav button {
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.1);
+      color: var(--bg);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .nav button.active {
+      background: var(--oro);
+      color: var(--espresso-dark);
+      border-color: var(--oro);
+    }
+    main { padding: 20px 16px 48px; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--bordo);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .btn {
+      border: 1px solid var(--bordo);
+      background: var(--bg);
+      color: var(--espresso);
+      padding: 9px 13px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-dark { background: var(--espresso); color: var(--bg); border-color: var(--espresso); }
+    .btn-campari { background: var(--campari); color: #fff; border-color: var(--campari); }
+    .grid-orders { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--bordo);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .card-head { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--bordo); padding-bottom: 10px; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .b-nuovo { background: var(--campari); color: #fff; }
+    .b-prep { background: var(--oro); color: var(--espresso-dark); }
+    .b-servito { background: var(--ok-bg); color: var(--ok); }
+    ul.items { list-style: none; padding: 0; margin: 12px 0; font-size: 14px; }
+    ul.items li { display: flex; justify-content: space-between; padding: 4px 0; }
+    .note { background: var(--oro-soft); padding: 8px 10px; border-radius: 10px; font-size: 12px; font-style: italic; margin-bottom: 12px; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--bordo); padding-top: 10px; }
+    .rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .tables { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .tbox {
+      padding: 12px 8px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 800;
+      border: 1px solid var(--bordo);
+      background: var(--bg);
+    }
+    .tbox.busy { background: var(--campari); color: #fff; border-color: var(--campari); }
+    .qr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
+    .qr-card { background: var(--card); border: 1px solid var(--bordo); border-radius: 14px; padding: 12px; text-align: center; }
+    .qr-card img { width: 128px; height: 128px; object-fit: contain; margin: 8px auto; display: block; }
+    .hidden { display: none !important; }
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #fff; }
+      .qr-card { break-inside: avoid; }
+    }
+  </style>
 </head>
-<body class="bg-crema text-espresso font-sans min-h-screen">
-  <header class="bg-espresso text-crema px-4 py-4 shadow sticky top-0 z-20">
-    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+<body>
+  <header>
+    <div class="wrap top">
       <div>
-        <h1 class="font-serif text-2xl font-bold tracking-wider">BAR VIA VAI</h1>
-        <p class="text-xs uppercase tracking-widest text-oro">Area Camerieri • Comande & Sale</p>
+        <h1>BAR VIA VAI</h1>
+        <div class="sub">Area Camerieri • Comande &amp; Sale</div>
       </div>
-      <div class="flex gap-2">
-        <button id="btnOrders" type="button" class="px-4 py-2 rounded-xl bg-oro text-espresso-dark text-sm font-bold">Comande</button>
-        <button id="btnMap" type="button" class="px-4 py-2 rounded-xl bg-white/10 text-crema text-sm font-semibold border border-white/20">Mappa Sale</button>
-        <button id="btnQr" type="button" class="px-4 py-2 rounded-xl bg-white/10 text-crema text-sm font-semibold border border-white/20">QR Tavoli</button>
-      </div>
+      <nav class="nav" aria-label="Sezioni camerieri">
+        <button id="tabOrders" class="active" type="button">Comande</button>
+        <button id="tabMap" type="button">Mappa Sale</button>
+        <button id="tabQr" type="button">QR Tavoli</button>
+      </nav>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
-    <!-- COMANDE -->
-    <section id="secOrders" class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-bordo">
+  <main class="wrap">
+    <section id="secOrders">
+      <div class="panel no-print">
         <div>
-          <h2 class="font-serif text-xl font-bold">Ordini in arrivo</h2>
-          <p id="ordersStats" class="text-xs text-espresso/65">0 ordini totali</p>
+          <strong>Ordini in arrivo</strong>
+          <div id="stats" style="font-size:12px;opacity:.75;margin-top:2px;">0 ordini totali</div>
         </div>
-        <div class="flex gap-2">
-          <button id="btnDemoOrder" type="button" class="px-3 py-2 rounded-xl bg-crema border border-bordo text-xs font-semibold">Test ordine</button>
-          <button id="btnClearServed" type="button" class="px-3 py-2 rounded-xl border border-campari/40 text-campari text-xs font-semibold">Svuota serviti</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btnTest" class="btn" type="button">Test ordine</button>
+          <button id="btnClear" class="btn" type="button" style="color:var(--campari);border-color:rgba(184,51,42,.35);">Svuota serviti</button>
         </div>
       </div>
-      <div id="ordersList" class="grid gap-4 sm:grid-cols-2"></div>
-      <div id="ordersEmpty" class="hidden bg-white p-10 rounded-2xl border border-bordo text-center text-sm text-espresso/65">
-        Nessuna comanda al momento.
+      <div id="ordersList" class="grid-orders"></div>
+      <div id="ordersEmpty" class="card hidden" style="text-align:center;opacity:.75;">Nessuna comanda al momento.</div>
+    </section>
+
+    <section id="secMap" class="hidden">
+      <div id="roomsBox" class="rooms"></div>
+      <div class="card" style="margin-top:14px;">
+        <strong>BANCONE</strong>
+        <div id="banconeBox" style="margin-top:10px;"></div>
       </div>
     </section>
 
-    <!-- MAPPA SALE -->
-    <section id="secMap" class="hidden space-y-4">
-      <div id="roomsMap" class="grid gap-4 md:grid-cols-3"></div>
-      <div class="bg-white p-4 rounded-2xl border border-bordo">
-        <p class="text-xs font-bold uppercase tracking-wider text-espresso/70 mb-2">Bancone</p>
-        <div id="banconeBox"></div>
-      </div>
-    </section>
-
-    <!-- QR TAVOLI -->
-    <section id="secQr" class="hidden space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-bordo">
+    <section id="secQr" class="hidden">
+      <div class="panel no-print">
         <div>
-          <h2 class="font-serif text-xl font-bold">QR Code Tavoli (17 + Bancone)</h2>
-          <p class="text-xs text-espresso/65">Puntano a <code>menu.html?tavolo=...</code></p>
+          <strong>QR Code Tavoli (17 + Bancone)</strong>
+          <div style="font-size:12px;opacity:.75;margin-top:2px;">Collegati a <code>https://barviavai-menu.github.io/BARVIAVAI-MENU/menu.html?tavolo=...</code></div>
         </div>
-        <button onclick="window.print()" type="button" class="px-4 py-2 rounded-xl bg-campari text-white text-sm font-semibold">Stampa</button>
+        <button class="btn btn-campari" type="button" onclick="window.print()">Stampa QR</button>
       </div>
-      <div id="qrGrid" class="grid gap-4 grid-cols-2 sm:grid-cols-4"></div>
+      <div id="qrBox" class="qr-grid"></div>
     </section>
   </main>
 
   <script>
-    const QR_BASE_URL = 'https://barviavai-menu.github.io/BARVIAVAI-MENU/menu.html';
+    const MENU_URL = 'https://barviavai-menu.github.io/BARVIAVAI-MENU/menu.html';
     const STORAGE_KEY = 'bar_via_vai_orders_v1';
     const ROOMS = [
       { name: 'SALA TV', tables: ['1', '2', '3', '4'] },
@@ -96,54 +183,54 @@
     ];
 
     let orders = [];
-    try { orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch {}
+    try { orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (_) { orders = []; }
 
-    const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
-    const fmt = n => '€ ' + Number(n || 0).toFixed(2).replace('.', ',');
+    const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); } catch (_) {} };
+    const euro = (n) => '€ ' + Number(n || 0).toFixed(2).replace('.', ',');
 
-    function showSection(id) {
-      ['secOrders', 'secMap', 'secQr'].forEach(s => document.getElementById(s).classList.toggle('hidden', s !== id));
-      const mapBtn = { secOrders: 'btnOrders', secMap: 'btnMap', secQr: 'btnQr' };
-      Object.entries(mapBtn).forEach(([sec, btn]) => {
-        const el = document.getElementById(btn);
-        el.className = sec === id
-          ? 'px-4 py-2 rounded-xl bg-oro text-espresso-dark text-sm font-bold'
-          : 'px-4 py-2 rounded-xl bg-white/10 text-crema text-sm font-semibold border border-white/20';
+    function setTab(name) {
+      ['Orders', 'Map', 'Qr'].forEach((t) => {
+        document.getElementById('sec' + t).classList.toggle('hidden', t !== name);
+        document.getElementById('tab' + t).classList.toggle('active', t === name);
       });
-      if (id === 'secMap') renderMap();
-      if (id === 'secQr') renderQr();
+      if (name === 'Map') renderMap();
+      if (name === 'Qr') renderQr();
     }
 
-    function statusBadge(st) {
-      if (st === 'Nuovo') return 'bg-campari text-white';
-      if (st === 'In preparazione') return 'bg-oro text-espresso-dark';
-      return 'bg-emerald-100 text-emerald-800';
+    function badgeClass(status) {
+      if (status === 'Nuovo') return 'badge b-nuovo';
+      if (status === 'In preparazione') return 'badge b-prep';
+      return 'badge b-servito';
     }
 
     function renderOrders() {
       const list = document.getElementById('ordersList');
       const empty = document.getElementById('ordersEmpty');
-      const served = orders.filter(o => o.status === 'Servito').length;
-      document.getElementById('ordersStats').textContent = `${orders.length} ordini totali • ${served} serviti`;
+      const served = orders.filter((o) => o.status === 'Servito').length;
+      document.getElementById('stats').textContent = `${orders.length} ordini totali • ${served} serviti`;
 
-      if (!orders.length) { list.innerHTML = ''; empty.classList.remove('hidden'); return; }
+      if (!orders.length) {
+        list.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
       empty.classList.add('hidden');
-      list.innerHTML = orders.map(o => `
-        <article class="bg-white rounded-2xl border border-bordo p-4 space-y-3">
-          <div class="flex justify-between items-start gap-2 border-b border-bordo pb-2">
+      list.innerHTML = orders.map((o) => `
+        <article class="card">
+          <div class="card-head">
             <div>
-              <h3 class="font-serif font-bold text-lg">${o.table}</h3>
-              <p class="text-xs text-espresso/60">#${o.id} • ${o.time}</p>
+              <strong>${o.table}</strong>
+              <div style="font-size:12px;opacity:.65;">#${o.id} • ${o.time}</div>
             </div>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${statusBadge(o.status)}">${o.status}</span>
+            <span class="${badgeClass(o.status)}">${o.status}</span>
           </div>
-          <ul class="text-sm space-y-1">
-            ${(o.items || []).map(i => `<li class="flex justify-between"><span><strong>${i.qty}×</strong> ${i.name}</span><span>${fmt(i.price * i.qty)}</span></li>`).join('')}
+          <ul class="items">
+            ${(o.items || []).map((i) => `<li><span><strong>${i.qty}×</strong> ${i.name}</span><span>${euro(i.price * i.qty)}</span></li>`).join('')}
           </ul>
-          ${o.notes ? `<p class="text-xs italic bg-oro-soft p-2 rounded-lg">Note: ${o.notes}</p>` : ''}
-          <div class="flex justify-between items-center pt-2 border-t border-bordo">
-            <strong class="text-sm">${fmt(o.total)}</strong>
-            <button onclick="cycleStatus(${o.id})" class="px-3 py-1.5 rounded-xl bg-espresso text-crema text-xs font-semibold">
+          ${o.notes ? `<div class="note">Note: ${o.notes}</div>` : ''}
+          <div class="card-foot">
+            <strong>${euro(o.total)}</strong>
+            <button class="btn btn-dark" type="button" onclick="cycleStatus('${o.id}')">
               ${o.status === 'Nuovo' ? 'In preparazione' : o.status === 'In preparazione' ? 'Segna Servito' : 'Riapri Nuovo'}
             </button>
           </div>
@@ -151,69 +238,76 @@
       `).join('');
     }
 
-    function cycleStatus(id) {
-      orders = orders.map(o => {
-        if (o.id !== id) return o;
+    window.cycleStatus = (id) => {
+      orders = orders.map((o) => {
+        if (String(o.id) !== String(id)) return o;
         const next = o.status === 'Nuovo' ? 'In preparazione' : o.status === 'In preparazione' ? 'Servito' : 'Nuovo';
         return { ...o, status: next };
       });
-      save(); renderOrders();
-    }
+      save();
+      renderOrders();
+    };
 
     function renderMap() {
-      const activeTables = new Set(orders.filter(o => o.status !== 'Servito').map(o => String(o.table)));
-      document.getElementById('roomsMap').innerHTML = ROOMS.map(r => `
-        <div class="bg-white rounded-2xl border border-bordo p-4 space-y-3">
-          <h3 class="font-serif font-bold text-base">${r.name}</h3>
-          <div class="grid grid-cols-3 gap-2">
-            ${r.tables.map(t => {
-              const label = `${r.name} • Tavolo ${t}`;
-              const busy = [...activeTables].some(x => x.includes(`Tavolo ${t}`));
-              return `<div class="p-3 rounded-xl text-center font-bold text-sm border ${busy ? 'bg-campari text-white border-campari' : 'bg-crema border-bordo'}">${t}</div>`;
+      const active = orders.filter((o) => o.status !== 'Servito').map((o) => String(o.table));
+      document.getElementById('roomsBox').innerHTML = ROOMS.map((r) => `
+        <div class="card">
+          <strong>${r.name}</strong>
+          <div class="tables">
+            ${r.tables.map((t) => {
+              const busy = active.some((lbl) => lbl.includes(`Tavolo ${t}`));
+              return `<div class="tbox ${busy ? 'busy' : ''}">${t}</div>`;
             }).join('')}
           </div>
         </div>
       `).join('');
-      const banconeBusy = orders.some(o => o.status !== 'Servito' && String(o.table).toLowerCase().includes('bancone'));
-      document.getElementById('banconeBox').innerHTML = `<div class="p-3 rounded-xl text-center font-bold text-sm border ${banconeBusy ? 'bg-campari text-white border-campari' : 'bg-crema border-bordo'}">Bancone</div>`;
+      const bBusy = active.some((lbl) => lbl.toLowerCase().includes('bancone'));
+      document.getElementById('banconeBox').innerHTML = `<div class="tbox ${bBusy ? 'busy' : ''}">Bancone</div>`;
     }
 
     function renderQr() {
-      const all = [
-        ...ROOMS.flatMap(r => r.tables.map(t => ({ sala: r.name, label: `Tavolo ${t}`, val: t }))),
+      const targets = [
+        ...ROOMS.flatMap((r) => r.tables.map((t) => ({ sala: r.name, label: `Tavolo ${t}`, val: t }))),
         { sala: 'BANCONE', label: 'Bancone', val: 'bancone' }
       ];
-      document.getElementById('qrGrid').innerHTML = all.map(x => {
-        const url = `${QR_BASE_URL}?tavolo=${encodeURIComponent(x.val)}`;
-        const img = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(url)}`;
-        return `<div class="bg-white rounded-2xl border border-bordo p-3 text-center">
-          <p class="text-[10px] font-bold uppercase text-oro">${x.sala}</p>
-          <img src="${img}" alt="${x.label}" class="w-28 h-28 mx-auto my-2">
-          <p class="font-bold text-sm text-campari">${x.label}</p>
-        </div>`;
+      document.getElementById('qrBox').innerHTML = targets.map((x) => {
+        const url = `${MENU_URL}?tavolo=${encodeURIComponent(x.val)}`;
+        const src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(url)}`;
+        return `
+          <div class="qr-card">
+            <div style="font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--oro);">${x.sala}</div>
+            <img src="${src}" alt="QR ${x.label}" />
+            <div style="font-weight:800;color:var(--campari);">${x.label}</div>
+          </div>
+        `;
       }).join('');
     }
 
-    document.getElementById('btnOrders').onclick = () => showSection('secOrders');
-    document.getElementById('btnMap').onclick = () => showSection('secMap');
-    document.getElementById('btnQr').onclick = () => showSection('secQr');
-    document.getElementById('btnClearServed').onclick = () => { orders = orders.filter(o => o.status !== 'Servito'); save(); renderOrders(); };
-    document.getElementById('btnDemoOrder').onclick = () => {
+    document.getElementById('tabOrders').onclick = () => setTab('Orders');
+    document.getElementById('tabMap').onclick = () => setTab('Map');
+    document.getElementById('tabQr').onclick = () => setTab('Qr');
+    document.getElementById('btnClear').onclick = () => {
+      orders = orders.filter((o) => o.status !== 'Servito');
+      save();
+      renderOrders();
+    };
+    document.getElementById('btnTest').onclick = () => {
       orders.unshift({
-        id: Date.now().toString().slice(-4),
+        id: String(Date.now()).slice(-4),
         table: 'SALA TV • Tavolo 1',
         time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
         items: [{ name: 'Campari con prosecco', qty: 2, price: 4.00 }],
-        notes: 'Prova cameriere',
+        notes: 'Ordine di prova',
         total: 8.00,
         status: 'Nuovo'
       });
-      save(); renderOrders();
+      save();
+      renderOrders();
     };
 
-    window.addEventListener('storage', e => {
+    window.addEventListener('storage', (e) => {
       if (e.key === STORAGE_KEY) {
-        try { orders = JSON.parse(e.newValue || '[]'); } catch {}
+        try { orders = JSON.parse(e.newValue || '[]'); } catch (_) {}
         renderOrders();
       }
     });
