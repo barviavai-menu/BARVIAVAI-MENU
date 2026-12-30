@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>BAR VIA VAI — Menu & Comande</title>
+  <title>Menu QR e Ricezione Ordini — BAR VIA VAI</title>
   <style>
     :root {
       --bg:#f5f2ec; --card:#ffffff; --ink:#1c1917; --muted:#6b655e;
@@ -11,12 +11,13 @@
     }
     * { box-sizing:border-box; }
     body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--ink); }
+
     header {
       position:sticky; top:0; z-index:20;
       background:linear-gradient(135deg, #1c1917 0%, #292524 100%);
       color:#fff; padding:14px 16px; border-bottom:3px solid var(--accent);
     }
-    .top-row { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; max-width:980px; margin:0 auto; }
+    .top-row { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; max-width:1020px; margin:0 auto; }
     .brand-wrap { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
     .brand { font-weight:900; letter-spacing:1.4px; font-size:19px; }
     .pill {
@@ -30,7 +31,7 @@
     }
     .tab-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
 
-    main { max-width:980px; margin:16px auto; padding:0 14px 104px; }
+    main { max-width:1020px; margin:16px auto; padding:0 14px 104px; }
     .panel { display:none; }
     .panel.active { display:block; }
 
@@ -75,13 +76,45 @@
       background:rgba(28,25,23,.96); backdrop-filter:blur(8px);
       color:#fff; padding:12px 16px; border-top:1px solid rgba(255,255,255,.12);
     }
-    .cart-inner { max-width:980px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .cart-inner { max-width:1020px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
     .cart-actions { display:flex; gap:8px; }
+
     .order-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:14px; margin-bottom:10px; }
     .row { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
     .map-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; }
     .chip-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
     .chip { background:#f5f2ec; border:1px solid var(--border); padding:5px 10px; border-radius:999px; font-weight:700; font-size:13px; }
+
+    /* Griglia QR */
+    .qr-toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; }
+    .qr-toolbar input { flex:1; min-width:240px; }
+    .qr-room-title { margin:18px 0 10px; font-size:16px; border-bottom:2px solid var(--border); padding-bottom:5px; }
+    .qr-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+    @media (max-width:720px) { .qr-grid { grid-template-columns:repeat(2, 1fr); } }
+    @media (max-width:460px) { .qr-grid { grid-template-columns:1fr; } }
+    .qr-card {
+      background:#fff; border:2px dashed #78716c; border-radius:12px;
+      padding:12px; text-align:center; break-inside:avoid; page-break-inside:avoid;
+    }
+    .qr-brand { font-size:11px; letter-spacing:2px; font-weight:800; color:var(--accent); }
+    .qr-room { font-size:11px; color:var(--muted); margin-top:2px; font-weight:700; }
+    .qr-num { font-size:24px; font-weight:900; margin:5px 0 8px; }
+    .qr-card img { width:165px; height:165px; object-fit:contain; display:block; margin:0 auto; }
+    .qr-cta { font-size:11px; font-weight:700; margin-top:6px; }
+    .qr-url { font-size:9px; color:var(--muted); word-break:break-all; margin-top:3px; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background:#fff; }
+      header, .cart-bar, .no-print, #panelMenu, #panelMap, #panelStaff { display:none !important; }
+      main { max-width:none; margin:0; padding:0; }
+      #panelQR { display:block !important; }
+      .qr-room-title { break-after:avoid; margin-top:10px; font-size:14px; }
+      .qr-grid { grid-template-columns:repeat(3, 1fr); gap:9px; }
+      .qr-card { padding:9px; border-radius:8px; }
+      .qr-card img { width:145px; height:145px; }
+      .qr-num { font-size:20px; }
+    }
   </style>
 </head>
 <body>
@@ -94,12 +127,14 @@
       <div class="tabs">
         <button class="tab-btn active" id="tabMenu" onclick="switchTab('menu')">Menu</button>
         <button class="tab-btn" id="tabMap" onclick="switchTab('map')">Sale</button>
+        <button class="tab-btn" id="tabQR" onclick="switchTab('qr')">QR Stampa</button>
         <button class="tab-btn" id="tabStaff" onclick="switchTab('staff')">Area Staff</button>
       </div>
     </div>
   </header>
 
   <main>
+    <!-- MENU -->
     <section class="panel active" id="panelMenu">
       <div class="box selectors">
         <div>
@@ -117,6 +152,10 @@
         </div>
       </div>
 
+      <div class="box" style="padding:10px 14px;">
+        <input id="searchInput" type="search" placeholder="Cerca prodotto nel menu..." oninput="renderMenu()" />
+      </div>
+
       <div class="cats" id="catBar"></div>
       <div id="menuList"></div>
 
@@ -126,6 +165,7 @@
       </div>
     </section>
 
+    <!-- SALE -->
     <section class="panel" id="panelMap">
       <div class="box">
         <h2 style="margin:0 0 6px;">Disposizione sale (17 tavoli + Bancone)</h2>
@@ -158,11 +198,26 @@
       </div>
     </section>
 
+    <!-- QR STAMPA -->
+    <section class="panel" id="panelQR">
+      <div class="box no-print">
+        <h2 style="margin:0 0 6px;">Stampa QR Code Tavoli (17 + Bancone)</h2>
+        <p style="margin:0 0 10px; color:var(--muted); font-size:14px;">Verifica l'URL pubblico del tuo sito GitHub Pages e clicca <strong>Stampa PDF A4</strong>.</p>
+        <div class="qr-toolbar">
+          <input id="qrBaseUrl" type="url" />
+          <button class="btn btn-soft" onclick="renderQR()">Aggiorna QR</button>
+          <button class="btn btn-primary" onclick="window.print()">Stampa PDF A4</button>
+        </div>
+      </div>
+      <div id="qrOutput"></div>
+    </section>
+
+    <!-- AREA STAFF -->
     <section class="panel" id="panelStaff">
       <div class="row" style="margin-bottom:12px;">
         <h2 style="margin:0;">Comande ricevute</h2>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a class="btn btn-soft" href="qr-tavoli.html">Stampa 17 QR</a>
+          <button class="btn btn-soft" onclick="switchTab('qr')">Vai a Stampa QR</button>
           <button class="btn btn-soft" onclick="clearServed()">Svuota serviti</button>
         </div>
       </div>
@@ -191,7 +246,7 @@
     const CATEGORIES = ["Tutti", "Aperitivi", "Caffetteria", "Bibite"];
 
     const MENU = [
-      { id: "campari-prosecco", cat: "Aperitivi", name: "Campari con prosecco", price: 4.00, badge: "Listino aggiornato" },
+      { id: "campari-prosecco", cat: "Aperitivi", name: "Campari con prosecco", price: 4.00, badge: "Nuovo prezzo" },
       { id: "spritz-aperol", cat: "Aperitivi", name: "Spritz Aperol", price: 5.00 },
       { id: "caffe", cat: "Caffetteria", name: "Caffè espresso", price: 1.30 },
       { id: "cappuccino", cat: "Caffetteria", name: "Cappuccino", price: 1.80 },
@@ -201,6 +256,8 @@
     let activeCat = "Tutti";
     const cart = {};
     const STORAGE_ORDERS = "barviavai_orders_v1";
+    const channel = ("BroadcastChannel" in window) ? new BroadcastChannel("barviavai_orders") : null;
+    if (channel) channel.onmessage = () => renderOrders();
 
     function findSalaByTavolo(t) {
       for (const [sala, list] of Object.entries(SALE)) {
@@ -245,7 +302,16 @@
 
     function renderMenu() {
       const wrap = document.getElementById("menuList");
-      const items = activeCat === "Tutti" ? MENU : MENU.filter(m => m.cat === activeCat);
+      const qTxt = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const items = MENU.filter(m =>
+        (activeCat === "Tutti" || m.cat === activeCat) &&
+        (!qTxt || m.name.toLowerCase().includes(qTxt))
+      );
+      if (!items.length) {
+        wrap.innerHTML = "<div class='box'>Nessun prodotto trovato.</div>";
+        updateCartBar();
+        return;
+      }
       wrap.innerHTML = items.map(item => {
         const q = cart[item.id] || 0;
         return `
@@ -291,6 +357,7 @@
 
     function saveOrders(list) {
       localStorage.setItem(STORAGE_ORDERS, JSON.stringify(list));
+      if (channel) channel.postMessage("updated");
       renderOrders();
     }
 
@@ -299,6 +366,7 @@
       if (!items.length) return alert("Aggiungi almeno un prodotto.");
       const order = {
         id: Date.now(),
+        time: new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }),
         sala: document.getElementById("salaSelect").value,
         tavolo: document.getElementById("tavoloSelect").value,
         note: document.getElementById("noteInput").value.trim(),
@@ -349,7 +417,7 @@
       wrap.innerHTML = orders.map(o => `
         <div class="order-card">
           <div class="row">
-            <strong>${o.sala} · ${o.tavolo === "bancone" ? "Bancone" : "Tavolo " + o.tavolo}</strong>
+            <strong>${o.sala} · ${o.tavolo === "bancone" ? "Bancone" : "Tavolo " + o.tavolo} <span style="color:var(--muted); font-weight:500;">(${o.time || ""})</span></strong>
             <span class="badge">${o.status}</span>
           </div>
           <ul style="margin:8px 0; padding-left:18px;">
@@ -367,14 +435,58 @@
       `).join("");
     }
 
-    function switchTab(tab) {
-      ["menu", "map", "staff"].forEach(k => {
-        document.getElementById("panel" + k[0].toUpperCase() + k.slice(1)).classList.toggle("active", k === tab);
-        document.getElementById("tab" + k[0].toUpperCase() + k.slice(1)).classList.toggle("active", k === tab);
-      });
-      if (tab === "staff") renderOrders();
+    function getDefaultBaseUrl() {
+      if (location.protocol.startsWith("http")) {
+        return location.origin + location.pathname.replace(/[^/]*$/, "");
+      }
+      return "https://barviavai-menu.github.io/BARVIAVAI-MENU/";
     }
 
+    function renderQR() {
+      let base = (document.getElementById("qrBaseUrl").value || "").trim() || getDefaultBaseUrl();
+      if (!base.endsWith("/")) base += "/";
+      const out = document.getElementById("qrOutput");
+      out.innerHTML = "";
+
+      Object.entries(SALE).forEach(([sala, tavoli]) => {
+        const h = document.createElement("h3");
+        h.className = "qr-room-title";
+        h.textContent = sala;
+        out.appendChild(h);
+
+        const grid = document.createElement("div");
+        grid.className = "qr-grid";
+        tavoli.forEach(t => {
+          const target = `${base}?tavolo=${encodeURIComponent(t)}`;
+          const src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=6&data=${encodeURIComponent(target)}`;
+          const label = t === "bancone" ? "BANCONE" : `TAVOLO ${t}`;
+          const card = document.createElement("div");
+          card.className = "qr-card";
+          card.innerHTML = `
+            <div class="qr-brand">BAR VIA VAI</div>
+            <div class="qr-room">${sala}</div>
+            <div class="qr-num">${label}</div>
+            <img src="${src}" alt="QR ${label}" loading="eager" />
+            <div class="qr-cta">Inquadra per ordinare al tavolo</div>
+            <div class="qr-url">${target}</div>
+          `;
+          grid.appendChild(card);
+        });
+        out.appendChild(grid);
+      });
+    }
+
+    function switchTab(tab) {
+      const map = { menu: "Menu", map: "Map", qr: "QR", staff: "Staff" };
+      Object.entries(map).forEach(([k, suffix]) => {
+        document.getElementById("panel" + suffix).classList.toggle("active", k === tab);
+        document.getElementById("tab" + suffix).classList.toggle("active", k === tab);
+      });
+      if (tab === "staff") renderOrders();
+      if (tab === "qr") renderQR();
+    }
+
+    document.getElementById("qrBaseUrl").value = getDefaultBaseUrl();
     const params = new URLSearchParams(location.search);
     const tParam = params.get("tavolo");
     if (tParam) {
