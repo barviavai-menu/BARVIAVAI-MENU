@@ -3,439 +3,530 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BAR VIA VAI — Cassa & Camerieri</title>
+  <title>BAR VIA VAI — Menu Digitale</title>
   <style>
     :root {
       --bg-1: #FBF7F2;
-      --bg-2: #EFE2CF;
-      --card: rgba(255, 255, 255, 0.95);
-      --ink: #241208;
-      --muted: #6C5546;
-      --espresso: #1B0E08;
-      --bordeaux: #7A2B1D;
+      --bg-2: #F1E5D3;
+      --card: rgba(255, 255, 255, 0.94);
+      --espresso: #2B180E;
+      --espresso-mid: #5A2E18;
       --oro: #D4A437;
-      --oro-bright: #FFE29A;
+      --oro-bright: #F3D078;
       --campari: #C83228;
-      --prep: #D89B26;
-      --ok: #1E7E4B;
-      --line: rgba(66, 36, 18, 0.14);
+      --bordo: rgba(88, 52, 28, 0.14);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #FFFDF9 0%, var(--bg-1) 48%, var(--bg-2) 100%);
-      color: var(--ink);
+      background: radial-gradient(circle at top, #FFFDF9 0%, var(--bg-1) 45%, var(--bg-2) 100%);
+      color: var(--espresso);
       min-height: 100vh;
     }
     header {
-      background: linear-gradient(135deg, var(--espresso) 0%, #4A2212 55%, var(--bordeaux) 100%);
+      background: linear-gradient(135deg, #1B0E08 0%, #4A2212 52%, #7A2B1D 100%);
       color: #FFF9F0;
-      padding: 20px 16px 18px;
+      padding: 22px 16px 20px;
       text-align: center;
-      border-bottom: 1px solid rgba(255, 226, 154, 0.35);
-      box-shadow: 0 12px 28px rgba(27, 14, 8, 0.25);
+      box-shadow: 0 12px 30px rgba(27, 14, 8, 0.25);
+      border-bottom: 1px solid rgba(243, 208, 120, 0.35);
     }
     .logo-wrap {
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 10px;
-      padding: 7px;
-      border-radius: 26px;
-      background: linear-gradient(145deg, #FFFFFF, #F5E7CE);
-      box-shadow: 0 10px 24px rgba(0,0,0,0.32), inset 0 0 0 2px rgba(212,164,55,0.65);
+      width: 164px;
+      height: 164px;
+      margin: 0 auto 12px;
+      padding: 8px;
+      border-radius: 34px;
+      background: #000000;
+      border: 2px solid rgba(212, 164, 55, 0.85);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
-    h1 { margin: 0; font-size: 22px; letter-spacing: .09em; font-weight: 900; }
-    .sub { margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--oro-bright); }
-    .info { margin-top: 4px; font-size: 12px; color: rgba(255, 249, 240, 0.9); }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 26px;
+      display: block;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0.1em;
+      font-weight: 900;
+    }
+    .info {
+      margin-top: 6px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: rgba(255, 249, 240, 0.92);
+    }
     .info a { color: var(--oro-bright); text-decoration: none; font-weight: 700; }
-    .tabs {
+    .top-nav {
       display: inline-flex;
-      gap: 10px;
-      margin-top: 14px;
+      gap: 8px;
+      margin-top: 12px;
       flex-wrap: wrap;
       justify-content: center;
     }
-    .tab-btn {
-      border: 1px solid rgba(255, 226, 154, 0.38);
+    .top-nav button {
+      border: 1px solid rgba(243, 208, 120, 0.6);
       background: rgba(27, 14, 8, 0.45);
       color: #FFF9F0;
-      padding: 10px 18px;
+      padding: 7px 14px;
       border-radius: 999px;
+      font-size: 12px;
       font-weight: 800;
-      font-size: 13px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
     }
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--oro-bright), var(--oro));
-      color: var(--ink);
+    .top-nav button.active {
+      background: linear-gradient(135deg, #FFE29A 0%, #E0B23E 100%);
+      color: #241208;
       border-color: transparent;
-      box-shadow: 0 6px 16px rgba(212, 164, 55, 0.32);
     }
-    .badge-count {
-      background: var(--campari);
-      color: #fff;
+    main { max-width: 760px; margin: 0 auto; padding: 16px 16px 124px; }
+    .search {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--bordo);
+      background: rgba(255,255,255,0.95);
+      font-size: 15px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 18px rgba(43,24,14,0.06);
+      outline: none;
+    }
+    .search:focus { border-color: var(--oro); box-shadow: 0 0 0 3px rgba(212,164,55,0.22); }
+    .cats {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 4px 12px;
+      background: linear-gradient(180deg, rgba(251,247,242,0.96) 75%, rgba(251,247,242,0));
+      scrollbar-width: none;
+    }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--bordo);
+      background: #fff;
+      color: var(--espresso);
+      padding: 8px 13px;
       border-radius: 999px;
-      padding: 2px 7px;
-      font-size: 11px;
-      font-weight: 900;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(43,24,14,0.05);
     }
-    main { max-width: 920px; margin: 0 auto; padding: 16px 14px 40px; }
-    .kpis {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+    .cat-btn.active {
+      background: linear-gradient(135deg, var(--espresso) 0%, var(--campari) 140%);
+      color: #FFF9F0;
+      border-color: transparent;
     }
-    .kpi {
+    section {
       background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 14px 16px;
+      border: 1px solid var(--bordo);
+      border-radius: 20px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(43,24,14,0.07);
+    }
+    section h2 {
+      margin: 0;
+      padding: 13px 16px;
+      background: linear-gradient(90deg, #F7ECD6 0%, #FDECE6 100%);
+      font-size: 17px;
+      border-bottom: 1px solid var(--bordo);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 8px 20px rgba(36, 18, 8, 0.06);
-      cursor: pointer;
     }
-    .kpi small { display: block; font-size: 11px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; }
-    .kpi strong { font-size: 26px; font-weight: 900; }
-    .kpi.nuovi small { color: var(--campari); }
-    .kpi.prep small { color: var(--prep); }
-    .kpi.serviti small { color: var(--ok); }
-    .dot { width: 14px; height: 14px; border-radius: 999px; flex: 0 0 auto; }
-    .dot.nuovi { background: var(--campari); }
-    .dot.prep { background: var(--prep); }
-    .dot.serviti { background: var(--ok); }
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 16px;
-      box-shadow: 0 10px 24px rgba(36, 18, 8, 0.07);
-      margin-bottom: 14px;
+    section h2 span { font-size: 12px; font-weight: 700; opacity: .7; }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--bordo);
     }
-    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-    .toolbar button {
-      border: 1px solid var(--line);
-      background: #FFFDF9;
-      color: var(--ink);
-      padding: 9px 13px;
-      border-radius: 12px;
+    .row:last-child { border-bottom: 0; }
+    .price { font-size: 13px; font-weight: 700; color: var(--espresso-mid); margin-top: 2px; }
+    .badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--campari), #E05A2B);
+      color: #fff;
+      font-size: 10px;
       font-weight: 800;
+      text-transform: uppercase;
+    }
+    .qty { display: flex; align-items: center; gap: 8px; }
+    .qty button {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--bordo);
+      background: #FFFDF9;
+      font-weight: 800;
+      font-size: 17px;
       cursor: pointer;
     }
-    .toolbar .sound-on { border-color: rgba(30,126,75,.35); background: rgba(30,126,75,.1); color: var(--ok); }
-    .toolbar .clear-btn { border-color: rgba(200,50,40,.35); background: rgba(200,50,40,.08); color: var(--campari); }
-    .order-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-left: 6px solid var(--campari);
-      border-radius: 18px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 8px 20px rgba(36, 18, 8, 0.06);
+    .qty button.plus {
+      background: linear-gradient(135deg, var(--espresso), var(--espresso-mid));
+      color: #FFF9F0;
+      border-color: transparent;
     }
-    .order-card.prep { border-left-color: var(--prep); }
-    .order-card.servito { border-left-color: var(--ok); opacity: .82; }
-    .order-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .order-items { margin: 10px 0; padding: 0; list-style: none; }
-    .order-items li { padding: 3px 0; font-size: 14px; }
-    .order-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .order-actions button {
-      border: 0; border-radius: 10px; padding: 8px 12px; font-weight: 800; cursor: pointer;
+    textarea {
+      width: 100%;
+      border: 1px solid var(--bordo);
+      border-radius: 14px;
+      padding: 12px;
+      font-family: inherit;
+      margin-top: 8px;
+      background: rgba(255,255,255,0.95);
     }
-    .btn-prep { background: #F5E3B3; color: #4A2E00; }
-    .btn-done { background: #CBEED9; color: #0F4D2B; }
-    .btn-del { background: #F9D6D3; color: #7E1912; }
-    .rooms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
-    .room-box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; }
-    .tables-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
-    .table-chip {
-      padding: 10px 6px; border-radius: 12px; text-align: center; font-weight: 800; font-size: 13px;
-      background: #F6EFE3; border: 1px solid var(--line);
+    .bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      max-width: 760px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #1B0E08 0%, #4A2212 58%, #7A2B1D 100%);
+      color: #FFF9F0;
+      padding: 12px 16px;
+      border-radius: 22px;
+      border: 1px solid rgba(243, 208, 120, 0.55);
+      box-shadow: 0 14px 32px rgba(27, 14, 8, 0.38);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      z-index: 25;
     }
-    .table-chip.busy { background: rgba(200,50,40,.14); border-color: var(--campari); color: var(--campari); }
+    .send {
+      background: linear-gradient(135deg, #FFE29A 0%, #E0B23E 52%, #B8841E 100%);
+      color: #241208;
+      border: 1px solid rgba(255, 244, 204, 0.7);
+      border-radius: 16px;
+      padding: 13px 20px;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 18px rgba(224, 178, 62, 0.35);
+      cursor: pointer;
+    }
+    .send:disabled { opacity: .6; cursor: wait; }
+    .empty { text-align: center; padding: 28px 16px; background: #fff; border: 1px solid var(--bordo); border-radius: 16px; opacity: .75; }
     .hidden { display: none !important; }
-    .empty { text-align: center; padding: 28px 16px; color: var(--muted); font-weight: 700; }
-    @media (max-width: 640px) { .kpis { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <header>
     <div class="logo-wrap">
-      <svg viewBox="0 0 140 140" width="100%" height="100%" role="img" aria-label="Logo Bar Via Vai">
-        <defs>
-          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#FFE29A" />
-            <stop offset="55%" stop-color="#D4A437" />
-            <stop offset="100%" stop-color="#9A6B16" />
-          </linearGradient>
-        </defs>
-        <circle cx="70" cy="70" r="62" fill="none" stroke="url(#goldGrad)" stroke-width="5" stroke-dasharray="310 50" />
-        <path d="M58 30 Q54 21 60 14 M70 28 Q66 18 72 11 M82 30 Q78 21 84 14" fill="none" stroke="url(#goldGrad)" stroke-width="3.2" stroke-linecap="round" />
-        <path d="M47 36 H93 L88 53 Q86 60 70 60 Q54 60 52 53 Z" fill="#241208" stroke="url(#goldGrad)" stroke-width="2.5" />
-        <ellipse cx="70" cy="63" rx="24" ry="4" fill="url(#goldGrad)" />
-        <text x="70" y="81" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="900" letter-spacing="3" fill="#241208">BAR</text>
-        <text x="70" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="900" letter-spacing="1.5" fill="url(#goldGrad)" stroke="#241208" stroke-width="0.6">VIA VAI</text>
-        <path d="M46 106 H62 L58 118 Q54 122 50 118 Z" fill="#C83228" stroke="#241208" stroke-width="1.8" />
-        <path d="M54 118 V128 M47 128 H61" stroke="#241208" stroke-width="2.2" stroke-linecap="round" />
-        <path d="M78 106 H94 L86 118 Z" fill="#FBF7F2" stroke="#241208" stroke-width="1.8" />
-        <path d="M86 118 V128 M79 128 H93" stroke="#241208" stroke-width="2.2" stroke-linecap="round" />
-      </svg>
+      <img
+        src="./logo-bar-via-vai.png"
+        alt="Logo Bar Via Vai"
+        onerror="this.style.opacity='0';"
+      />
     </div>
     <h1>BAR VIA VAI</h1>
-    <div class="sub">Gestione Comande • Cassa &amp; Camerieri</div>
     <div class="info">
-      Via SS. MM. Gervasio e Protasio, 51, Roccafranca BS • Tel. <a href="tel:0307091044">030 709 1044</a>
+      Via SS. MM. Gervasio e Protasio, 51, 25030 Roccafranca BS<br />
+      Tel. <a href="tel:0307091044">030 709 1044</a>
     </div>
-    <div class="tabs">
-      <button id="tabOrders" class="tab-btn active" type="button">
-        Comande <span id="badgeNew" class="badge-count">0</span>
-      </button>
-      <button id="tabRooms" class="tab-btn" type="button">Mappa Sale</button>
+    <div class="top-nav" role="tablist">
+      <button id="btnTabMenu" class="active" type="button">Menu</button>
     </div>
   </header>
 
-  <main id="viewOrders">
-    <div class="kpis">
-      <div class="kpi nuovi" onclick="setFilter('Nuovo')">
-        <div><small>Nuovi</small><strong id="kpiNew">0</strong></div>
-        <span class="dot nuovi"></span>
-      </div>
-      <div class="kpi prep" onclick="setFilter('In preparazione')">
-        <div><small>In preparazione</small><strong id="kpiPrep">0</strong></div>
-        <span class="dot prep"></span>
-      </div>
-      <div class="kpi serviti" onclick="setFilter('Servito')">
-        <div><small>Serviti</small><strong id="kpiDone">0</strong></div>
-        <span class="dot serviti"></span>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-        <div>
-          <strong style="font-size:16px;">Ordini in cassa</strong>
-          <div id="summaryLine" style="font-size:12px;color:var(--muted);">0 ordini live • 0 serviti</div>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" onclick="setFilter('Tutti')" style="border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800;cursor:pointer;">Tutti</button>
-          <button type="button" onclick="setFilter('Nuovo')" style="border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800;cursor:pointer;">Nuovi</button>
-          <button type="button" onclick="setFilter('In preparazione')" style="border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800;cursor:pointer;">In prep.</button>
-          <button type="button" onclick="setFilter('Servito')" style="border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800;cursor:pointer;">Serviti</button>
-        </div>
-      </div>
-      <div class="toolbar">
-        <button id="soundBtn" class="sound-on" type="button">Suono: ON</button>
-        <button id="testBtn" type="button">Test ordine</button>
-        <button id="clearDoneBtn" class="clear-btn" type="button">Svuota serviti</button>
-      </div>
-    </div>
-
-    <div id="ordersList"></div>
+  <main id="viewMenu">
+    <input id="search" class="search" type="search" placeholder="Cerca caffè, spritz, gin, vini, birre..." />
+    <div id="catBar" class="cats" aria-label="Categorie menu"></div>
+    <div id="menuBox"></div>
+    <label style="font-size:12px;font-weight:700;text-transform:uppercase;opacity:.75;">Note per il bar</label>
+    <textarea id="notes" rows="2" placeholder="Es. poco ghiaccio, senza limone..."></textarea>
   </main>
 
-  <main id="viewRooms" class="hidden">
-    <div id="roomsList" class="rooms-grid"></div>
-  </main>
+  <div class="bar">
+    <div>
+      <div id="sumCount" style="font-size:12px;color:var(--oro-bright);font-weight:700;">0 articoli</div>
+      <div id="sumTotal" style="font-size:18px;font-weight:900;">€ 0,00</div>
+    </div>
+    <button id="sendBtn" class="send" type="button">INVIA ORDINE BAR</button>
+  </div>
 
   <script>
     const DB_ORDERS_URL = 'https://bar-via-vai-comande-default-rtdb.europe-west1.firebasedatabase.app/bar_via_vai/orders.json';
     const ROOMS = [
-      { name: 'SALA TV', tables: ['1', '2', '3', '4'] },
-      { name: 'SALA BIANCA', tables: ['5', '6', '7', '8'] },
-      { name: 'SALA FUMO', tables: ['9', '10', '11', '12', '13', '14', '15', '16', '17'] }
+      { name: 'SALA TV', tables: ['1', '2', '3', '17'] },
+      { name: 'SALA BIANCA', tables: ['13', '14', '15', '16'] },
+      { name: 'SALA FUMO', tables: ['4', '5', '6', '7', '8', '9', '10', '11', '12'] }
+    ];
+    const MENU = [
+      { title: 'Caffetteria', items: [
+        { id: 'caf-1', name: 'Caffè liscio', price: 1.30 },
+        { id: 'caf-2', name: 'Caffè corretto', price: 1.80 },
+        { id: 'caf-3', name: 'Caffè marocchino', price: 1.60 },
+        { id: 'caf-4', name: 'Orzo / Ginseng / Nocciolino', price: 1.70 },
+        { id: 'caf-5', name: 'Cappuccio', price: 1.70 },
+        { id: 'caf-6', name: 'Latte macchiato', price: 1.70 },
+        { id: 'caf-7', name: 'Thé caldo', price: 2.50 },
+        { id: 'caf-8', name: 'Cioccolata calda', price: 3.00 },
+        { id: 'caf-9', name: 'Cioccolata con panna', price: 3.50 },
+        { id: 'caf-10', name: 'Succo di frutta', price: 3.00 },
+        { id: 'caf-11', name: 'Estathe brick', price: 2.00 },
+        { id: 'caf-12', name: 'Spremuta', price: 3.50 },
+        { id: 'caf-13', name: 'Crema caffè', price: 2.00 },
+        { id: 'caf-14', name: 'Brioches', price: 1.50 }
+      ]},
+      { title: 'Aperitivi', items: [
+        { id: 'ap-1', name: 'Campari liscio', price: 3.00 },
+        { id: 'ap-2', name: 'Crodino liscio', price: 3.00 },
+        { id: 'ap-3', name: 'Campari con aranciata', price: 3.50 },
+        { id: 'ap-4', name: 'Campari con bianco spina', price: 3.50 },
+        { id: 'ap-5', name: 'Campari con prosecco', price: 4.00, badge: 'Nuovo prezzo' },
+        { id: 'ap-6', name: 'Campari con bianco fermo', price: 5.00 },
+        { id: 'ap-7', name: 'Campari con Martini', price: 4.00 },
+        { id: 'ap-8', name: 'Campari in due (bianco/aranciata)', price: 5.00 },
+        { id: 'ap-9', name: 'Crodino con bianco spina', price: 3.50 },
+        { id: 'ap-10', name: 'Crodino con prosecco', price: 4.00 },
+        { id: 'ap-11', name: 'Crodino con bianco fermo', price: 4.00 },
+        { id: 'ap-12', name: 'Crodino con Martini', price: 4.00 },
+        { id: 'ap-13', name: 'Martini Bianco', price: 3.50 }
+      ]},
+      { title: 'Specialità Spritz', items: [
+        { id: 'sp-1', name: 'Spritz Aperol', price: 5.00 },
+        { id: 'sp-2', name: 'Spritz Campari', price: 5.00 },
+        { id: 'sp-3', name: 'Spritz Misto', price: 5.00 },
+        { id: 'sp-4', name: 'Spritz con bianco fermo', price: 5.00 },
+        { id: 'sp-5', name: 'Spritz con Brolettino', price: 7.00 }
+      ]},
+      { title: 'Birre', items: [
+        { id: 'bir-1', name: 'Piccola Spina Forst Rossa', price: 2.50 },
+        { id: 'bir-2', name: 'Media Spina Forst Rossa', price: 4.00 },
+        { id: 'bir-3', name: 'Piccola Spina Hofbräu', price: 2.50 },
+        { id: 'bir-4', name: 'Media Spina Hofbräu', price: 4.00 },
+        { id: 'bir-5', name: 'Ichnusa 50cl', price: 4.50 },
+        { id: 'bir-6', name: 'Ichnusa 33cl', price: 3.00 },
+        { id: 'bir-7', name: 'Franziskaner Weissbier', price: 4.50 },
+        { id: 'bir-8', name: 'Menabrea', price: 4.50 },
+        { id: 'bir-9', name: 'Moretti', price: 4.00 },
+        { id: 'bir-10', name: "Super Tennent's / Corona / Desperados", price: 3.50 },
+        { id: 'bir-11', name: "Heineken / Beck's / Bud / Ceres", price: 3.50 },
+        { id: 'bir-12', name: 'Löwenbräu', price: 3.00 }
+      ]},
+      { title: 'Vini Bianchi', items: [
+        { id: 'vb-1', name: 'Pinot alla spina', price: 3.00 },
+        { id: 'vb-2', name: 'Pinot Gambellara', price: 2.50 },
+        { id: 'vb-3', name: 'Gewürztraminer', price: 3.00 },
+        { id: 'vb-4', name: 'Lugana Fraccarolo', price: 4.00 },
+        { id: 'vb-5', name: 'Lugana Brolettino', price: 6.00 },
+        { id: 'vb-6', name: 'Prosecco Cinzano', price: 3.50 },
+        { id: 'vb-7', name: 'Prosecco Vedova Nera', price: 3.50 },
+        { id: 'vb-8', name: 'Prosecco Montelvini', price: 3.50 }
+      ]},
+      { title: 'Vini Rossi', items: [
+        { id: 'vr-1', name: 'Merlot', price: 2.00 },
+        { id: 'vr-2', name: 'Terreforti', price: 3.50 },
+        { id: 'vr-3', name: 'Amarone', price: 4.50 },
+        { id: 'vr-4', name: 'Ronchedone', price: 6.00 }
+      ]},
+      { title: 'Bibite', items: [
+        { id: 'bib-1', name: 'Acqua in bottiglia', price: 1.20 },
+        { id: 'bib-2', name: 'Coca Cola (lattina) / Zero', price: 3.00 },
+        { id: 'bib-3', name: 'Pepsi / Pepsi Zero', price: 3.00 },
+        { id: 'bib-4', name: 'Fanta / Sprite / Lemon Soda', price: 3.00 },
+        { id: 'bib-5', name: 'Estathe (bott. / lattina) / Lipton', price: 3.00 },
+        { id: 'bib-6', name: 'Aranciata San Pellegrino', price: 3.00 },
+        { id: 'bib-7', name: 'Schweppes / Chinotto / Cedrata', price: 3.00 },
+        { id: 'bib-8', name: 'Gatorade', price: 3.00 },
+        { id: 'bib-9', name: 'Redbull', price: 3.50 },
+        { id: 'bib-10', name: 'Bibite in vetro', price: 3.50 }
+      ]},
+      { title: 'Amari, Grappe & Liquori', items: [
+        { id: 'am-1', name: 'Sambuca / Amaro del Capo / Baileys', price: 3.50 },
+        { id: 'am-2', name: 'Montenegro / Fernet Branca / Branca Menta', price: 3.50 },
+        { id: 'am-3', name: 'Cynar / Ramazzotti / Vecchia Romagna', price: 3.50 },
+        { id: 'am-4', name: 'Unicum / Averna / Petrus / Braulio', price: 3.50 },
+        { id: 'am-5', name: 'Grappa Bianca / Caffo (Bianca/Gialla)', price: 4.00 },
+        { id: 'am-6', name: 'Grappa Il Bacio delle Muse', price: 4.00 },
+        { id: 'am-7', name: 'Grappa 18 Lune', price: 4.00 },
+        { id: 'am-8', name: 'Grappa Poli (Bianca/Barricata/Miele/Camomilla)', price: 4.00 },
+        { id: 'am-9', name: 'Grappa Limousine / Limousine Riserva', price: 4.00 }
+      ]},
+      { title: 'Whiskey & Rum', items: [
+        { id: 'wr-1', name: "Whiskey Jack Daniel's / Wild Turkey", price: 5.00 },
+        { id: 'wr-2', name: 'Whiskey American Honey / Glen Grant', price: 5.00 },
+        { id: 'wr-3', name: "Whiskey Smokehead / Ballantine's", price: 5.00 },
+        { id: 'wr-4', name: 'Rum Malibù', price: 3.00 },
+        { id: 'wr-5', name: 'Rum Havana 3 / Havana Riserva 7', price: 4.50 },
+        { id: 'wr-6', name: 'Rum Pampero / Matusalem', price: 4.50 },
+        { id: 'wr-7', name: 'Rum Zacapa 23', price: 9.00 }
+      ]},
+      { title: 'Selezione Gin Premium', items: [
+        { id: 'gin-1', name: "Gordon's", price: 6.00 },
+        { id: 'gin-2', name: 'Tanqueray', price: 6.00 },
+        { id: 'gin-3', name: 'Gin MG', price: 6.00 },
+        { id: 'gin-4', name: 'BullDog', price: 8.00 },
+        { id: 'gin-5', name: 'ScapeGrace', price: 8.00 },
+        { id: 'gin-6', name: 'Ophir', price: 8.00 },
+        { id: 'gin-7', name: 'Malfy Classico', price: 8.00 },
+        { id: 'gin-8', name: 'Malfy Limone', price: 8.00 },
+        { id: 'gin-9', name: 'Malfy Arancia', price: 8.00 },
+        { id: 'gin-10', name: 'Malfy Pompelmo Rosa', price: 8.00 },
+        { id: 'gin-11', name: 'Cubical', price: 9.00 },
+        { id: 'gin-12', name: 'Cubical Kiss', price: 9.00 },
+        { id: 'gin-13', name: 'Gin Mare', price: 10.00 },
+        { id: 'gin-14', name: "Hendrick's", price: 10.00 },
+        { id: 'gin-15', name: 'Monkey 47', price: 10.00 },
+        { id: 'gin-16', name: 'Portofino', price: 12.00 },
+        { id: 'gin-17', name: 'Amuerte Green', price: 13.00 }
+      ]},
+      { title: 'Cocktails & Long Drinks', items: [
+        { id: 'ck-1', name: 'Negroni', price: 6.00 },
+        { id: 'ck-2', name: 'Negroni Sbagliato', price: 6.00 },
+        { id: 'ck-3', name: 'Coca Monte', price: 6.00 },
+        { id: 'ck-4', name: 'Coca Havana', price: 6.00 },
+        { id: 'ck-5', name: 'Coca Malibù', price: 6.00 },
+        { id: 'ck-6', name: 'Long Island', price: 6.00 },
+        { id: 'ck-7', name: 'Sex on the Beach', price: 6.00 },
+        { id: 'ck-8', name: 'Midori Sour', price: 6.00 },
+        { id: 'ck-9', name: 'Vodka Lemon / Tonic', price: 6.00 },
+        { id: 'ck-10', name: 'Caffè Freddo', price: 2.50 },
+        { id: 'ck-11', name: 'Caffè Freddo con Baileys', price: 3.00 }
+      ]}
     ];
 
-    let orders = [];
-    let filterStatus = 'Tutti';
-    let soundOn = true;
-    let knownKeys = new Set();
-    let firstLoad = true;
+    const byId = {};
+    MENU.forEach((c) => c.items.forEach((i) => { byId[i.id] = i; }));
 
+    function labelTable(param) {
+      if (!param) return 'Bancone';
+      if (param.toLowerCase() === 'bancone') return 'Bancone';
+      for (const r of ROOMS) {
+        if (r.tables.includes(param)) return `${r.name} • Tavolo ${param}`;
+      }
+      return `Tavolo ${param}`;
+    }
+
+    const tavoloParam = new URLSearchParams(window.location.search).get('tavolo') || '';
+    const tableLabel = labelTable(tavoloParam);
+
+    let cart = {};
+    let query = '';
+    let activeCat = 'Tutte';
     const euro = (n) => '€ ' + Number(n || 0).toFixed(2).replace('.', ',');
 
-    function playSiren() {
-      if (!soundOn) return;
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      const comp = ctx.createDynamicsCompressor();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sawtooth';
-      gain.gain.value = 0.16;
-      osc.connect(comp);
-      comp.connect(gain);
-      gain.connect(ctx.destination);
-      const now = ctx.currentTime;
-      for (let i = 0; i < 5; i++) {
-        osc.frequency.setValueAtTime(620, now + i * 1.0);
-        osc.frequency.linearRampToValueAtTime(940, now + i * 1.0 + 0.5);
-      }
-      osc.start(now);
-      osc.stop(now + 5.0);
+    function renderCats() {
+      const names = ['Tutte', ...MENU.map((c) => c.title)];
+      document.getElementById('catBar').innerHTML = names.map((name) => (
+        `<button class="cat-btn ${activeCat === name ? 'active' : ''}" type="button" onclick="setCat('${name.replace(/'/g, "\\'")}')">${name}</button>`
+      )).join('');
     }
 
-    function updateKPIs() {
-      const nNew = orders.filter((o) => o.status === 'Nuovo').length;
-      const nPrep = orders.filter((o) => o.status === 'In preparazione').length;
-      const nDone = orders.filter((o) => o.status === 'Servito').length;
-      document.getElementById('kpiNew').textContent = nNew;
-      document.getElementById('kpiPrep').textContent = nPrep;
-      document.getElementById('kpiDone').textContent = nDone;
-      document.getElementById('badgeNew').textContent = nNew;
-      document.getElementById('summaryLine').textContent = `${nNew + nPrep} ordini live • ${nDone} serviti`;
-    }
+    window.setCat = (name) => {
+      activeCat = name;
+      renderCats();
+      render();
+      window.scrollTo({ top: document.getElementById('viewMenu').offsetTop - 8, behavior: 'smooth' });
+    };
 
-    function renderOrders() {
-      updateKPIs();
-      const list = orders.filter((o) => filterStatus === 'Tutti' || o.status === filterStatus);
-      const box = document.getElementById('ordersList');
-      if (!list.length) {
-        box.innerHTML = '<div class="panel empty">Nessuna comanda al momento.</div>';
-        return;
-      }
-      box.innerHTML = list.map((o) => {
-        const cls = o.status === 'Servito' ? 'servito' : (o.status === 'In preparazione' ? 'prep' : '');
-        const itemsHtml = (o.items || []).map((i) => `<li><strong>${i.qty}×</strong> ${i.name} — ${euro(i.price * i.qty)}</li>`).join('');
-        return `
-          <div class="order-card ${cls}">
-            <div class="order-top">
-              <div><strong>#${o.id || o.key.slice(-4)}</strong> • <strong>${o.table || 'Bancone'}</strong> <span style="font-size:12px;color:var(--muted);">(${o.time || ''})</span></div>
-              <span style="font-size:12px;font-weight:900;">${o.status || 'Nuovo'} • ${euro(o.total)}</span>
-            </div>
-            <ul class="order-items">${itemsHtml}</ul>
-            ${o.notes ? `<div style="font-size:12px;color:var(--bordeaux);font-weight:700;">Note: ${o.notes}</div>` : ''}
-            <div class="order-actions">
-              <button class="btn-prep" type="button" onclick="setOrderStatus('${o.key}','In preparazione')">In prep.</button>
-              <button class="btn-done" type="button" onclick="setOrderStatus('${o.key}','Servito')">Servito</button>
-              <button class="btn-del" type="button" onclick="deleteOrder('${o.key}')">Elimina</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderRooms() {
-      const busyTables = new Set(
-        orders.filter((o) => o.status !== 'Servito').map((o) => String(o.table || ''))
-      );
-      document.getElementById('roomsList').innerHTML = ROOMS.map((r) => `
-        <div class="room-box">
-          <strong>${r.name}</strong>
-          <div class="tables-grid">
-            ${r.tables.map((t) => {
-              const isBusy = [...busyTables].some((x) => x.includes(`Tavolo ${t}`) || x === t);
-              return `<div class="table-chip ${isBusy ? 'busy' : ''}">T${t}</div>`;
+    function render() {
+      const q = query.trim().toLowerCase();
+      const sections = MENU
+        .filter((cat) => activeCat === 'Tutte' || cat.title === activeCat)
+        .map((cat) => {
+          const items = q ? cat.items.filter((i) => i.name.toLowerCase().includes(q)) : cat.items;
+          if (!items.length) return '';
+          return `<section id="cat-${cat.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}">
+            <h2>${cat.title} <span>${items.length}</span></h2>
+            ${items.map((i) => {
+              const n = cart[i.id] || 0;
+              return `<div class="row">
+                <div><strong>${i.name}</strong>${i.badge ? `<span class="badge">${i.badge}</span>` : ''}<div class="price">${euro(i.price)}</div></div>
+                <div class="qty"><button type="button" onclick="chg('${i.id}',-1)">−</button><span>${n}</span><button class="plus" type="button" onclick="chg('${i.id}',1)">+</button></div>
+              </div>`;
             }).join('')}
-          </div>
-        </div>
-      `).join('');
+          </section>`;
+        })
+        .join('');
+
+      document.getElementById('menuBox').innerHTML = sections || '<div class="empty">Nessun prodotto trovato.</div>';
+
+      let count = 0, total = 0;
+      Object.entries(cart).forEach(([id, n]) => { if (n > 0 && byId[id]) { count += n; total += byId[id].price * n; } });
+      document.getElementById('sumCount').textContent = `${count} articoli`;
+      document.getElementById('sumTotal').textContent = euro(total);
     }
 
-    window.setFilter = (s) => { filterStatus = s; renderOrders(); };
-
-    window.setOrderStatus = async (key, status) => {
-      orders = orders.map((o) => (o.key === key ? { ...o, status } : o));
-      renderOrders();
-      renderRooms();
-      try {
-        await fetch(DB_ORDERS_URL.replace('.json', `/${key}.json`), {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ status })
-        });
-      } catch (_) {}
+    document.getElementById('btnTabMenu').onclick = () => {
+      document.getElementById('viewMenu').classList.remove('hidden');
+      document.getElementById('btnTabMenu').classList.add('active');
     };
 
-    window.deleteOrder = async (key) => {
-      orders = orders.filter((o) => o.key !== key);
-      renderOrders();
-      renderRooms();
-      try {
-        await fetch(DB_ORDERS_URL.replace('.json', `/${key}.json`), { method: 'DELETE' });
-      } catch (_) {}
+    window.chg = (id, d) => {
+      const next = (cart[id] || 0) + d;
+      if (next <= 0) delete cart[id]; else cart[id] = next;
+      render();
     };
 
-    document.getElementById('soundBtn').onclick = (e) => {
-      soundOn = !soundOn;
-      e.target.textContent = soundOn ? 'Suono: ON' : 'Suono: OFF';
-      e.target.classList.toggle('sound-on', soundOn);
-      if (soundOn) playSiren();
-    };
+    document.getElementById('search').oninput = (e) => { query = e.target.value; render(); };
 
-    document.getElementById('testBtn').onclick = async () => {
-      const sample = {
+    const sendBtn = document.getElementById('sendBtn');
+    sendBtn.onclick = async () => {
+      const items = Object.entries(cart)
+        .filter(([, n]) => n > 0)
+        .map(([id, qty]) => ({ name: byId[id].name, qty, price: byId[id].price }));
+      if (!items.length) return alert('Aggiungi almeno un prodotto.');
+
+      const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+      const order = {
         id: String(Date.now()).slice(-4),
         createdAt: Date.now(),
-        table: 'SALA TV • Tavolo 2',
+        table: tableLabel,
         time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
-        items: [{ name: 'Campari con prosecco', qty: 2, price: 4.00 }],
-        notes: 'Ordine di prova',
-        total: 8.00,
+        items,
+        notes: document.getElementById('notes').value.trim(),
+        total,
         status: 'Nuovo'
       };
-      playSiren();
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Invio...';
       try {
-        await fetch(DB_ORDERS_URL, {
+        const res = await fetch(DB_ORDERS_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(sample)
+          body: JSON.stringify(order)
         });
-        fetchOrders();
-      } catch (_) {}
-    };
-
-    document.getElementById('clearDoneBtn').onclick = async () => {
-      const done = orders.filter((o) => o.status === 'Servito');
-      orders = orders.filter((o) => o.status !== 'Servito');
-      renderOrders();
-      for (const o of done) {
-        try { await fetch(DB_ORDERS_URL.replace('.json', `/${o.key}.json`), { method: 'DELETE' }); } catch (_) {}
+        if (!res.ok) throw new Error('Errore database');
+        cart = {};
+        document.getElementById('notes').value = '';
+        render();
+        alert('Ordine inviato in cassa!');
+      } catch (err) {
+        alert('Invio non riuscito: controlla la connessione o le regole di Firebase.');
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'INVIA ORDINE BAR';
       }
     };
 
-    document.getElementById('tabOrders').onclick = () => {
-      document.getElementById('viewOrders').classList.remove('hidden');
-      document.getElementById('viewRooms').classList.add('hidden');
-      document.getElementById('tabOrders').classList.add('active');
-      document.getElementById('tabRooms').classList.remove('active');
-    };
-    document.getElementById('tabRooms').onclick = () => {
-      document.getElementById('viewOrders').classList.add('hidden');
-      document.getElementById('viewRooms').classList.remove('hidden');
-      document.getElementById('tabRooms').classList.add('active');
-      document.getElementById('tabOrders').classList.remove('active');
-      renderRooms();
-    };
-
-    async function fetchOrders() {
-      try {
-        const res = await fetch(DB_ORDERS_URL);
-        if (!res.ok) return;
-        const data = await res.json();
-        const list = data ? Object.entries(data).map(([key, val]) => ({ key, ...val })) : [];
-        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        const newKeys = list.filter((o) => o.status === 'Nuovo' && !knownKeys.has(o.key));
-        knownKeys = new Set(list.map((o) => o.key));
-        orders = list;
-        if (!firstLoad && newKeys.length) playSiren();
-        firstLoad = false;
-        renderOrders();
-        renderRooms();
-      } catch (_) {}
-    }
-
-    fetchOrders();
-    setInterval(fetchOrders, 4000);
+    renderCats();
+    render();
   </script>
 </body>
 </html>
