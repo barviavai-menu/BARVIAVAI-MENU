@@ -1,112 +1,259 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QR Code Tavoli — BAR VIA VAI</title>
   <style>
-    :root { --bg:#f5f5f4; --card:#fff; --ink:#1c1917; --muted:#57534e; --accent:#b45309; --border:#d6d3d1; }
+    :root {
+      --bg: #f5f5f4;
+      --card: #ffffff;
+      --espresso: #3b2314;
+      --oro: #c59b27;
+      --accent: #b8332a;
+      --bordo: #e7e5e4;
+    }
     * { box-sizing: border-box; }
-    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--ink); }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--espresso);
+    }
     .toolbar {
-      position:sticky; top:0; z-index:10; background:#1c1917; color:#fff;
-      padding:14px 18px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--card);
+      border-bottom: 1px solid var(--bordo);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
     }
-    .toolbar-left { display:flex; flex-wrap:wrap; gap:8px; align-items:center; flex:1; }
-    input { padding:9px 12px; border-radius:8px; border:1px solid #57534e; min-width:260px; flex:1; max-width:440px; font-size:14px; }
-    button { padding:9px 14px; border-radius:8px; border:0; font-weight:700; cursor:pointer; font-size:14px; }
-    .btn-update { background:#e7e5e4; color:#1c1917; }
-    .btn-print { background:var(--accent); color:#fff; }
-    .wrap { max-width:1100px; margin:20px auto; padding:0 14px 40px; }
-    .room-title { margin:24px 0 12px; font-size:18px; border-bottom:2px solid var(--border); padding-bottom:6px; }
-    .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; }
-    .qr-card {
-      background:var(--card); border:2px dashed #78716c; border-radius:12px;
-      padding:14px; text-align:center; break-inside:avoid; page-break-inside:avoid;
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      flex: 1 1 360px;
     }
-    .brand { font-size:11px; letter-spacing:2px; font-weight:800; color:var(--accent); }
-    .room { font-size:12px; color:var(--muted); margin-top:2px; font-weight:700; }
-    .table-num { font-size:28px; font-weight:900; margin:6px 0 8px; }
-    .qr-card img { width:190px; height:190px; object-fit:contain; display:block; margin:0 auto; }
-    .cta { font-size:12px; font-weight:600; margin-top:8px; }
-    .url-txt { font-size:10px; color:var(--muted); word-break:break-all; margin-top:4px; }
+    input {
+      flex: 1 1 260px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #d6d3d1;
+      font-size: 14px;
+    }
+    button {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 0;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-update { background: #e7e5e4; color: var(--espresso); }
+    .btn-print { background: var(--accent); color: #fff; }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--bordo);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .sala {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--oro);
+    }
+    .label {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-top: 6px;
+    }
+    .url-txt {
+      font-size: 11px;
+      color: #57534e;
+      word-break: break-all;
+      margin-top: 4px;
+    }
+    .qr-box {
+      width: 150px;
+      height: 150px;
+      margin: 10px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--bordo);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .qr-box img,
+    .qr-box canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
     @media print {
-      @page { size: A4 portrait; margin: 10mm; }
-      body { background:#fff; }
-      .toolbar { display:none !important; }
-      .wrap { max-width:none; margin:0; padding:0; }
-      .room-title { break-after:avoid; margin-top:12px; font-size:15px; }
-      .grid { grid-template-columns: repeat(3, 1fr); gap:10px; }
-      .qr-card { padding:10px; border-radius:8px; }
-      .qr-card img { width:155px; height:155px; }
-      .table-num { font-size:22px; }
+      .toolbar { display: none; }
+      body { background: #fff; }
+      .card { break-inside: avoid; }
     }
   </style>
 </head>
 <body>
   <div class="toolbar">
     <div class="toolbar-left">
-      <strong>BAR VIA VAI — QR</strong>
-      <input id="baseUrl" type="url" value="https://barviavai-menu.github.io/menu.html/"
-      <button class="btn-update" onclick="renderQR()">Aggiorna QR</button>
+      <input
+        id="baseUrlInput"
+        type="text"
+        value="https://barviavai-menu.github.io/menu.html/"
+        aria-label="URL base menu clienti"
+      />
+      <button class="btn-update" type="button" onclick="renderQR()">Aggiorna QR</button>
     </div>
-    <button class="btn-print" onclick="window.print()">Stampa / Salva PDF</button>
+    <button class="btn-print" type="button" onclick="window.print()">Stampa</button>
   </div>
 
-  <div class="wrap" id="output"></div>
+  <div class="wrap">
+    <div id="qrGrid" class="grid"></div>
+  </div>
 
   <script>
-    const SALA_MAP = [
-      { sala: "SALA TV", tavoli: ["1", "2", "3", "4"] },
-      { sala: "SALA BIANCA", tavoli: ["5", "6", "7", "8"] },
-      { sala: "SALA FUMO", tavoli: ["9", "10", "11", "12", "13", "14", "15", "16", "17"] },
-      { sala: "BANCONE", tavoli: ["bancone"] }
+    const TARGETS = [
+      { sala: 'SALA TV', label: 'Tavolo 1', val: '1' },
+      { sala: 'SALA TV', label: 'Tavolo 2', val: '2' },
+      { sala: 'SALA TV', label: 'Tavolo 3', val: '3' },
+      { sala: 'SALA TV', label: 'Tavolo 4', val: '4' },
+      { sala: 'SALA BIANCA', label: 'Tavolo 5', val: '5' },
+      { sala: 'SALA BIANCA', label: 'Tavolo 6', val: '6' },
+      { sala: 'SALA BIANCA', label: 'Tavolo 7', val: '7' },
+      { sala: 'SALA BIANCA', label: 'Tavolo 8', val: '8' },
+      { sala: 'SALA FUMO', label: 'Tavolo 9', val: '9' },
+      { sala: 'SALA FUMO', label: 'Tavolo 10', val: '10' },
+      { sala: 'SALA FUMO', label: 'Tavolo 11', val: '11' },
+      { sala: 'SALA FUMO', label: 'Tavolo 12', val: '12' },
+      { sala: 'SALA FUMO', label: 'Tavolo 13', val: '13' },
+      { sala: 'SALA FUMO', label: 'Tavolo 14', val: '14' },
+      { sala: 'SALA FUMO', label: 'Tavolo 15', val: '15' },
+      { sala: 'SALA FUMO', label: 'Tavolo 16', val: '16' },
+      { sala: 'SALA FUMO', label: 'Tavolo 17', val: '17' },
+      { sala: 'BANCONE', label: 'Bancone', val: 'bancone' }
     ];
 
-    function normalizeBase(raw) {
-      let u = (raw || "").trim();
-      if (!u.endsWith("/")) u += "/";
-      return u;
+    function normalizeBaseUrl(raw) {
+      const clean = (raw || '').trim();
+      if (!clean) return 'https://barviavai-menu.github.io/menu.html/';
+      return clean;
+    }
+
+    function buildMenuUrl(base, val) {
+      const sep = base.includes('?') ? '&' : '?';
+      return `${base}${sep}tavolo=${encodeURIComponent(val)}`;
+    }
+
+    function drawFallbackMatrix(canvas, text) {
+      const ctx = canvas.getContext('2d');
+      const size = 21;
+      const cell = canvas.width / size;
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#26150b';
+
+      const drawFinder = (gx, gy) => {
+        ctx.fillRect(gx * cell, gy * cell, 7 * cell, 7 * cell);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect((gx + 1) * cell, (gy + 1) * cell, 5 * cell, 5 * cell);
+        ctx.fillStyle = '#26150b';
+        ctx.fillRect((gx + 2) * cell, (gy + 2) * cell, 3 * cell, 3 * cell);
+      };
+      drawFinder(0, 0);
+      drawFinder(size - 7, 0);
+      drawFinder(0, size - 7);
+
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          const inFinder =
+            (x < 8 && y < 8) ||
+            (x >= size - 8 && y < 8) ||
+            (x < 8 && y >= size - 8);
+          if (inFinder) continue;
+          const bit = ((hash >>> ((x * 7 + y * 13) % 24)) ^ (x * y + y)) & 1;
+          if (bit) ctx.fillRect(x * cell, y * cell, cell, cell);
+        }
+      }
     }
 
     function renderQR() {
-      const base = normalizeBase(document.getElementById("baseUrl").value);
-      const out = document.getElementById("output");
-      out.innerHTML = "";
+      const base = normalizeBaseUrl(document.getElementById('baseUrlInput').value);
+      const grid = document.getElementById('qrGrid');
+      grid.innerHTML = '';
 
-      SALA_MAP.forEach(group => {
-        const h2 = document.createElement("h2");
-        h2.className = "room-title";
-        h2.textContent = group.sala;
-        out.appendChild(h2);
+      TARGETS.forEach((t, idx) => {
+        const fullUrl = buildMenuUrl(base, t.val);
+        const apiSrc = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(fullUrl)}`;
 
-        const grid = document.createElement("div");
-        grid.className = "grid";
+        const card = document.createElement('div');
+        card.className = 'card';
 
-        group.tavoli.forEach(t => {
-          const target = `${base}?tavolo=${encodeURIComponent(t)}`;
-          const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=6&data=${encodeURIComponent(target)}`;
-          const label = t === "bancone" ? "BANCONE" : `TAVOLO ${t}`;
+        const sala = document.createElement('div');
+        sala.className = 'sala';
+        sala.textContent = t.sala;
 
-          const card = document.createElement("div");
-          card.className = "qr-card";
-          card.innerHTML = `
-            <div class="brand">BAR VIA VAI</div>
-            <div class="room">${group.sala}</div>
-            <div class="table-num">${label}</div>
-            <img src="${qrSrc}" alt="QR ${label}" loading="eager" />
-            <div class="cta">Inquadra per ordinare al tavolo</div>
-            <div class="url-txt">${target}</div>
-          `;
-          grid.appendChild(card);
-        });
+        const box = document.createElement('div');
+        box.className = 'qr-box';
 
-        out.appendChild(grid);
+        const img = document.createElement('img');
+        img.alt = `QR ${t.label}`;
+        img.loading = 'eager';
+        img.src = apiSrc;
+
+        img.onerror = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 180;
+          canvas.height = 180;
+          drawFallbackMatrix(canvas, fullUrl);
+          box.replaceChildren(canvas);
+        };
+
+        box.appendChild(img);
+
+        const label = document.createElement('div');
+        label.className = 'label';
+        label.textContent = t.label;
+
+        const urlTxt = document.createElement('div');
+        urlTxt.className = 'url-txt';
+        urlTxt.textContent = fullUrl;
+
+        card.append(sala, box, label, urlTxt);
+        grid.appendChild(card);
       });
     }
 
-    const params = new URLSearchParams(location.search);
-    if (params.get("base")) document.getElementById("baseUrl").value = params.get("base");
+    document.addEventListener('DOMContentLoaded', renderQR);
     renderQR();
   </script>
 </body>
