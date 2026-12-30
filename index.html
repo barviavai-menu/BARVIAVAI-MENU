@@ -119,22 +119,77 @@
     let knownKeys = new Set();
     let firstLoad = true;
     let soundOn = true;
+    let activeAlarm = null;
     const euro = (n) => '€ ' + Number(n || 0).toFixed(2).replace('.', ',');
+
+    function stopBeep() {
+      if (!activeAlarm) return;
+      clearInterval(activeAlarm.timer);
+      try { activeAlarm.ctx.close(); } catch (_) {}
+      activeAlarm = null;
+    }
 
     function playBeep() {
       if (!soundOn) return;
       try {
+        stopBeep();
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.value = 880;
-        gain.gain.value = 0.12;
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        setTimeout(() => { osc.stop(); ctx.close(); }, 220);
+        if (ctx.state === 'suspended') ctx.resume();
+
+        const master = ctx.createGain();
+        master.gain.value = 0.95;
+
+        const compressor = ctx.createDynamicsCompressor();
+        compressor.threshold.value = -8;
+        compressor.knee.value = 12;
+        compressor.ratio.value = 8;
+        compressor.attack.value = 0.003;
+        compressor.release.value = 0.15;
+
+        master.connect(compressor);
+        compressor.connect(ctx.destination);
+
+        const pattern = [
+          { f: 980, d: 0.45 },
+          { f: 1320, d: 0.45 },
+          { f: 980, d: 0.45 },
+          { f: 1320, d: 0.45 },
+          { f: 980, d: 0.45 },
+          { f: 1320, d: 0.45 },
+          { f: 980, d: 0.45 },
+          { f: 1320, d: 0.45 },
+          { f: 980, d: 0.45 },
+          { f: 1320, d: 0.65 }
+        ]; // ~5 secondi totali
+
+        let idx = 0;
+        const triggerTone = () => {
+          if (idx >= pattern.length) {
+            stopBeep();
+            return;
+          }
+          const { f, d } = pattern[idx++];
+          const now = ctx.currentTime;
+
+          const osc = ctx.createOscillator();
+          const env = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(f, now);
+
+          env.gain.setValueAtTime(0.001, now);
+          env.gain.exponentialRampToValueAtTime(0.85, now + 0.02);
+          env.gain.exponentialRampToValueAtTime(0.001, now + d);
+
+          osc.connect(env);
+          env.connect(master);
+          osc.start(now);
+          osc.stop(now + d + 0.02);
+        };
+
+        triggerTone();
+        const timer = setInterval(triggerTone, 520);
+        activeAlarm = { ctx, timer };
       } catch (_) {}
     }
 
@@ -262,6 +317,7 @@
       soundOn = !soundOn;
       e.target.textContent = soundOn ? 'Suono: ON' : 'Suono: OFF';
       if (soundOn) playBeep();
+      else stopBeep();
     };
     document.getElementById('btnClear').onclick = async () => {
       const toDelete = orders.filter((o) => o.status === 'Servito');
