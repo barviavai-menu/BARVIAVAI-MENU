@@ -3,112 +3,239 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BAR VIA VAI — Cassa &amp; Camerieri</title>
+  <title>BAR VIA VAI — Cassa & Camerieri</title>
   <style>
     :root {
-      --bg: #FAF6F0;
-      --card: #FFFFFF;
-      --espresso: #3B2314;
-      --espresso-dark: #26150B;
-      --oro: #C59B27;
-      --oro-soft: #F4ECDA;
-      --campari: #B8332A;
-      --bordo: #E8DFD3;
-      --ok: #166534;
-      --ok-bg: #DCFCE7;
+      --bg-1: #FBF7F2;
+      --bg-2: #EFE2CF;
+      --card: rgba(255, 255, 255, 0.95);
+      --ink: #241208;
+      --muted: #6C5546;
+      --espresso: #1B0E08;
+      --bordeaux: #7A2B1D;
+      --oro: #D4A437;
+      --oro-bright: #FFE29A;
+      --campari: #C83228;
+      --prep: #D89B26;
+      --ok: #1E7E4B;
+      --line: rgba(66, 36, 18, 0.14);
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--espresso); }
-    header { position: sticky; top: 0; z-index: 20; background: var(--espresso); color: var(--bg); padding: 14px 16px; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
-    .wrap { max-width: 1040px; margin: 0 auto; }
-    .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    h1 { margin: 0; font-size: 22px; letter-spacing: .08em; }
-    .sub { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--oro); margin-top: 2px; }
-    .nav { display: flex; flex-wrap: wrap; gap: 8px; }
-    .nav button { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.1); color: var(--bg); padding: 9px 14px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; }
-    .nav button.active { background: var(--oro); color: var(--espresso-dark); border-color: var(--oro); }
-    main { padding: 20px 16px 48px; }
-    .panel { background: var(--card); border: 1px solid var(--bordo); border-radius: 16px; padding: 16px; margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    .btn { border: 1px solid var(--bordo); background: var(--bg); color: var(--espresso); padding: 9px 13px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; }
-    .btn-dark { background: var(--espresso); color: var(--bg); border-color: var(--espresso); }
-    .btn-campari { background: var(--campari); color: #fff; border-color: var(--campari); }
-    .grid-orders { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
-    .card { background: var(--card); border: 1px solid var(--bordo); border-radius: 16px; padding: 16px; }
-    .card-head { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--bordo); padding-bottom: 10px; }
-    .badge { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
-    .b-nuovo { background: var(--campari); color: #fff; }
-    .b-prep { background: var(--oro); color: var(--espresso-dark); }
-    .b-servito { background: var(--ok-bg); color: var(--ok); }
-    ul.items { list-style: none; padding: 0; margin: 12px 0; font-size: 14px; }
-    ul.items li { display: flex; justify-content: space-between; padding: 4px 0; }
-    .note { background: var(--oro-soft); padding: 8px 10px; border-radius: 10px; font-size: 12px; font-style: italic; margin-bottom: 12px; }
-    .card-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--bordo); padding-top: 10px; }
-    .rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .tables { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-    .tbox { padding: 12px 8px; border-radius: 12px; text-align: center; font-weight: 800; border: 1px solid var(--bordo); background: var(--bg); }
-    .tbox.busy { background: var(--campari); color: #fff; border-color: var(--campari); }
-    .qr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
-    .qr-card { background: var(--card); border: 1px solid var(--bordo); border-radius: 14px; padding: 12px; text-align: center; }
-    .qr-card img { width: 128px; height: 128px; object-fit: contain; margin: 8px auto; display: block; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #FFFDF9 0%, var(--bg-1) 48%, var(--bg-2) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(135deg, var(--espresso) 0%, #4A2212 55%, var(--bordeaux) 100%);
+      color: #FFF9F0;
+      padding: 20px 16px 18px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 226, 154, 0.35);
+      box-shadow: 0 12px 28px rgba(27, 14, 8, 0.25);
+    }
+    .logo-wrap {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 10px;
+      padding: 7px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #FFFFFF, #F5E7CE);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.32), inset 0 0 0 2px rgba(212,164,55,0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 18px;
+    }
+    h1 { margin: 0; font-size: 22px; letter-spacing: .09em; font-weight: 900; }
+    .sub { margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--oro-bright); }
+    .info { margin-top: 4px; font-size: 12px; color: rgba(255, 249, 240, 0.9); }
+    .info a { color: var(--oro-bright); text-decoration: none; font-weight: 700; }
+    .tabs {
+      display: inline-flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .tab-btn {
+      border: 1px solid rgba(255, 226, 154, 0.38);
+      background: rgba(27, 14, 8, 0.45);
+      color: #FFF9F0;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--oro-bright), var(--oro));
+      color: var(--ink);
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(212, 164, 55, 0.32);
+    }
+    .badge-count {
+      background: var(--campari);
+      color: #fff;
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    main { max-width: 920px; margin: 0 auto; padding: 16px 14px 40px; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 20px rgba(36, 18, 8, 0.06);
+      cursor: pointer;
+    }
+    .kpi small { display: block; font-size: 11px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; }
+    .kpi strong { font-size: 26px; font-weight: 900; }
+    .kpi.nuovi small { color: var(--campari); }
+    .kpi.prep small { color: var(--prep); }
+    .kpi.serviti small { color: var(--ok); }
+    .dot { width: 14px; height: 14px; border-radius: 999px; flex: 0 0 auto; }
+    .dot.nuovi { background: var(--campari); }
+    .dot.prep { background: var(--prep); }
+    .dot.serviti { background: var(--ok); }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 10px 24px rgba(36, 18, 8, 0.07);
+      margin-bottom: 14px;
+    }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .toolbar button {
+      border: 1px solid var(--line);
+      background: #FFFDF9;
+      color: var(--ink);
+      padding: 9px 13px;
+      border-radius: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .toolbar .sound-on { border-color: rgba(30,126,75,.35); background: rgba(30,126,75,.1); color: var(--ok); }
+    .toolbar .clear-btn { border-color: rgba(200,50,40,.35); background: rgba(200,50,40,.08); color: var(--campari); }
+    .order-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--campari);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 20px rgba(36, 18, 8, 0.06);
+    }
+    .order-card.prep { border-left-color: var(--prep); }
+    .order-card.servito { border-left-color: var(--ok); opacity: .82; }
+    .order-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .order-items { margin: 10px 0; padding: 0; list-style: none; }
+    .order-items li { padding: 3px 0; font-size: 14px; }
+    .order-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .order-actions button {
+      border: 0; border-radius: 10px; padding: 8px 12px; font-weight: 800; cursor: pointer;
+    }
+    .btn-prep { background: #F5E3B3; color: #4A2E00; }
+    .btn-done { background: #CBEED9; color: #0F4D2B; }
+    .btn-del { background: #F9D6D3; color: #7E1912; }
+    .rooms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    .room-box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; }
+    .tables-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .table-chip {
+      padding: 10px 6px; border-radius: 12px; text-align: center; font-weight: 800; font-size: 13px;
+      background: #F6EFE3; border: 1px solid var(--line);
+    }
+    .table-chip.busy { background: rgba(200,50,40,.14); border-color: var(--campari); color: var(--campari); }
     .hidden { display: none !important; }
-    @media print { header, .no-print { display: none !important; } body { background: #fff; } .qr-card { break-inside: avoid; } }
+    .empty { text-align: center; padding: 28px 16px; color: var(--muted); font-weight: 700; }
+    @media (max-width: 640px) { .kpis { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <header>
-    <div class="wrap top">
-      <div>
-        <h1>BAR VIA VAI</h1>
-        <div class="sub">Cassa &amp; Camerieri • Live Firebase</div>
-      </div>
-      <nav class="nav" aria-label="Sezioni cassa">
-        <button id="tabOrders" class="active" type="button">Comande</button>
-        <button id="tabMap" type="button">Mappa Sale</button>
-        <button id="tabQr" type="button">QR Tavoli</button>
-      </nav>
+    <div class="logo-wrap">
+      <img src="../logo-bar-via-vai.png" alt="Logo Bar Via Vai" />
+    </div>
+    <h1>BAR VIA VAI</h1>
+    <div class="sub">Gestione Comande • Cassa &amp; Camerieri</div>
+    <div class="info">
+      Via Santissimi, 51, Roccafranca BS • Tel. <a href="tel:0307091044">030 709 1044</a>
+    </div>
+    <div class="tabs">
+      <button id="tabOrders" class="tab-btn active" type="button">
+        Comande <span id="badgeNew" class="badge-count">0</span>
+      </button>
+      <button id="tabRooms" class="tab-btn" type="button">Mappa Sale</button>
     </div>
   </header>
 
-  <main class="wrap">
-    <section id="secOrders">
-      <div class="panel no-print">
-        <div>
-          <strong>Ordini in cassa</strong>
-          <div id="stats" style="font-size:12px;opacity:.75;margin-top:2px;">Connessione in corso...</div>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="btnSound" class="btn" type="button">Suono: ON</button>
-          <button id="btnTest" class="btn" type="button">Test ordine</button>
-          <button id="btnClear" class="btn" type="button" style="color:var(--campari);border-color:rgba(184,51,42,.35);">Svuota serviti</button>
-        </div>
+  <main id="viewOrders">
+    <div class="kpis">
+      <div class="kpi nuovi" onclick="setFilter('Nuovo')">
+        <div><small>Nuovi</small><strong id="kpiNew">0</strong></div>
+        <span class="dot nuovi"></span>
       </div>
-      <div id="ordersList" class="grid-orders"></div>
-      <div id="ordersEmpty" class="card hidden" style="text-align:center;opacity:.75;">Nessuna comanda al momento.</div>
-    </section>
+      <div class="kpi prep" onclick="setFilter('In preparazione')">
+        <div><small>In preparazione</small><strong id="kpiPrep">0</strong></div>
+        <span class="dot prep"></span>
+      </div>
+      <div class="kpi serviti" onclick="setFilter('Servito')">
+        <div><small>Serviti</small><strong id="kpiDone">0</strong></div>
+        <span class="dot serviti"></span>
+      </div>
+    </div>
 
-    <section id="secMap" class="hidden">
-      <div id="roomsBox" class="rooms"></div>
-      <div class="card" style="margin-top:14px;">
-        <strong>BANCONE</strong>
-        <div id="banconeBox" style="margin-top:10px;"></div>
-      </div>
-    </section>
-
-    <section id="secQr" class="hidden">
-      <div class="panel no-print">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
         <div>
-          <strong>QR Code Tavoli (17 + Bancone)</strong>
-          <div style="font-size:12px;opacity:.75;margin-top:2px;">Collegati a <code>https://barviavai-menu.github.io/menu.html/?tavolo=...</code></div>
+          <strong style="font-size:16px;">Ordini in cassa</strong>
+          <div id="summaryLine" style="font-size:12px;color:var(--muted);">0 ordini live • 0 serviti</div>
         </div>
-        <button class="btn btn-campari" type="button" onclick="window.print()">Stampa QR</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" onclick="setFilter('Tutti')" style="border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800;cursor:pointer;">Tutti</button>
+          <button type="button" onclick="setFilter('Nuovo')" style="border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800;cursor:pointer;">Nuovi</button>
+          <button type="button" onclick="setFilter('In preparazione')" style="border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800;cursor:pointer;">In prep.</button>
+          <button type="button" onclick="setFilter('Servito')" style="border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800;cursor:pointer;">Serviti</button>
+        </div>
       </div>
-      <div id="qrBox" class="qr-grid"></div>
-    </section>
+      <div class="toolbar">
+        <button id="soundBtn" class="sound-on" type="button">Suono: ON</button>
+        <button id="testBtn" type="button">Test ordine</button>
+        <button id="clearDoneBtn" class="clear-btn" type="button">Svuota serviti</button>
+      </div>
+    </div>
+
+    <div id="ordersList"></div>
+  </main>
+
+  <main id="viewRooms" class="hidden">
+    <div id="roomsList" class="rooms-grid"></div>
   </main>
 
   <script>
-    const DB_ROOT = 'https://bar-via-vai-comande-default-rtdb.europe-west1.firebasedatabase.app/bar_via_vai/orders';
-    const MENU_URL = 'https://barviavai-menu.github.io/menu.html/';
+    const DB_ORDERS_URL = 'https://bar-via-vai-comande-default-rtdb.europe-west1.firebasedatabase.app/bar_via_vai/orders.json';
     const ROOMS = [
       { name: 'SALA TV', tables: ['1', '2', '3', '4'] },
       { name: 'SALA BIANCA', tables: ['5', '6', '7', '8'] },
@@ -116,234 +243,188 @@
     ];
 
     let orders = [];
+    let filterStatus = 'Tutti';
+    let soundOn = true;
     let knownKeys = new Set();
     let firstLoad = true;
-    let soundOn = true;
-    let activeAlarm = null;
+
     const euro = (n) => '€ ' + Number(n || 0).toFixed(2).replace('.', ',');
 
-    function stopBeep() {
-      if (!activeAlarm) return;
-      clearInterval(activeAlarm.timer);
-      try { activeAlarm.ctx.close(); } catch (_) {}
-      activeAlarm = null;
-    }
-
-    function playBeep() {
+    function playSiren() {
       if (!soundOn) return;
-      try {
-        stopBeep();
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        if (ctx.state === 'suspended') ctx.resume();
-
-        const master = ctx.createGain();
-        master.gain.value = 0.95;
-
-        const compressor = ctx.createDynamicsCompressor();
-        compressor.threshold.value = -8;
-        compressor.knee.value = 12;
-        compressor.ratio.value = 8;
-        compressor.attack.value = 0.003;
-        compressor.release.value = 0.15;
-
-        master.connect(compressor);
-        compressor.connect(ctx.destination);
-
-        const pattern = [
-          { f: 980, d: 0.45 },
-          { f: 1320, d: 0.45 },
-          { f: 980, d: 0.45 },
-          { f: 1320, d: 0.45 },
-          { f: 980, d: 0.45 },
-          { f: 1320, d: 0.45 },
-          { f: 980, d: 0.45 },
-          { f: 1320, d: 0.45 },
-          { f: 980, d: 0.45 },
-          { f: 1320, d: 0.65 }
-        ]; // ~5 secondi totali
-
-        let idx = 0;
-        const triggerTone = () => {
-          if (idx >= pattern.length) {
-            stopBeep();
-            return;
-          }
-          const { f, d } = pattern[idx++];
-          const now = ctx.currentTime;
-
-          const osc = ctx.createOscillator();
-          const env = ctx.createGain();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(f, now);
-
-          env.gain.setValueAtTime(0.001, now);
-          env.gain.exponentialRampToValueAtTime(0.85, now + 0.02);
-          env.gain.exponentialRampToValueAtTime(0.001, now + d);
-
-          osc.connect(env);
-          env.connect(master);
-          osc.start(now);
-          osc.stop(now + d + 0.02);
-        };
-
-        triggerTone();
-        const timer = setInterval(triggerTone, 520);
-        activeAlarm = { ctx, timer };
-      } catch (_) {}
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const comp = ctx.createDynamicsCompressor();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      gain.gain.value = 0.16;
+      osc.connect(comp);
+      comp.connect(gain);
+      gain.connect(ctx.destination);
+      const now = ctx.currentTime;
+      for (let i = 0; i < 5; i++) {
+        osc.frequency.setValueAtTime(620, now + i * 1.0);
+        osc.frequency.linearRampToValueAtTime(940, now + i * 1.0 + 0.5);
+      }
+      osc.start(now);
+      osc.stop(now + 5.0);
     }
 
-    function setTab(name) {
-      ['Orders', 'Map', 'Qr'].forEach((t) => {
-        document.getElementById('sec' + t).classList.toggle('hidden', t !== name);
-        document.getElementById('tab' + t).classList.toggle('active', t === name);
-      });
-      if (name === 'Map') renderMap();
-      if (name === 'Qr') renderQr();
-    }
-
-    function badgeClass(status) {
-      if (status === 'Nuovo') return 'badge b-nuovo';
-      if (status === 'In preparazione') return 'badge b-prep';
-      return 'badge b-servito';
+    function updateKPIs() {
+      const nNew = orders.filter((o) => o.status === 'Nuovo').length;
+      const nPrep = orders.filter((o) => o.status === 'In preparazione').length;
+      const nDone = orders.filter((o) => o.status === 'Servito').length;
+      document.getElementById('kpiNew').textContent = nNew;
+      document.getElementById('kpiPrep').textContent = nPrep;
+      document.getElementById('kpiDone').textContent = nDone;
+      document.getElementById('badgeNew').textContent = nNew;
+      document.getElementById('summaryLine').textContent = `${nNew + nPrep} ordini live • ${nDone} serviti`;
     }
 
     function renderOrders() {
-      const list = document.getElementById('ordersList');
-      const empty = document.getElementById('ordersEmpty');
-      const served = orders.filter((o) => o.status === 'Servito').length;
-      document.getElementById('stats').textContent = `${orders.length} ordini live • ${served} serviti`;
-
-      if (!orders.length) {
-        list.innerHTML = '';
-        empty.classList.remove('hidden');
+      updateKPIs();
+      const list = orders.filter((o) => filterStatus === 'Tutti' || o.status === filterStatus);
+      const box = document.getElementById('ordersList');
+      if (!list.length) {
+        box.innerHTML = '<div class="panel empty">Nessuna comanda al momento.</div>';
         return;
       }
-      empty.classList.add('hidden');
-      list.innerHTML = orders.map((o) => `
-        <article class="card">
-          <div class="card-head">
-            <div>
-              <strong>${o.table}</strong>
-              <div style="font-size:12px;opacity:.65;">#${o.id} • ${o.time}</div>
-            </div>
-            <span class="${badgeClass(o.status)}">${o.status}</span>
-          </div>
-          <ul class="items">
-            ${(o.items || []).map((i) => `<li><span><strong>${i.qty}×</strong> ${i.name}</span><span>${euro(i.price * i.qty)}</span></li>`).join('')}
-          </ul>
-          ${o.notes ? `<div class="note">Note: ${o.notes}</div>` : ''}
-          <div class="card-foot">
-            <strong>${euro(o.total)}</strong>
-            <button class="btn btn-dark" type="button" onclick="cycleStatus('${o.key}','${o.status}')">
-              ${o.status === 'Nuovo' ? 'In preparazione' : o.status === 'In preparazione' ? 'Segna Servito' : 'Riapri Nuovo'}
-            </button>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    window.cycleStatus = async (key, current) => {
-      const next = current === 'Nuovo' ? 'In preparazione' : current === 'In preparazione' ? 'Servito' : 'Nuovo';
-      await fetch(`${DB_ROOT}/${key}.json`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: next })
-      });
-      await pollOrders();
-    };
-
-    function renderMap() {
-      const active = orders.filter((o) => o.status !== 'Servito').map((o) => String(o.table));
-      document.getElementById('roomsBox').innerHTML = ROOMS.map((r) => `
-        <div class="card">
-          <strong>${r.name}</strong>
-          <div class="tables">
-            ${r.tables.map((t) => {
-              const busy = active.some((lbl) => lbl.includes(`Tavolo ${t}`));
-              return `<div class="tbox ${busy ? 'busy' : ''}">${t}</div>`;
-            }).join('')}
-          </div>
-        </div>
-      `).join('');
-      const bBusy = active.some((lbl) => lbl.toLowerCase().includes('bancone'));
-      document.getElementById('banconeBox').innerHTML = `<div class="tbox ${bBusy ? 'busy' : ''}">Bancone</div>`;
-    }
-
-    function renderQr() {
-      const targets = [
-        ...ROOMS.flatMap((r) => r.tables.map((t) => ({ sala: r.name, label: `Tavolo ${t}`, val: t }))),
-        { sala: 'BANCONE', label: 'Bancone', val: 'bancone' }
-      ];
-      document.getElementById('qrBox').innerHTML = targets.map((x) => {
-        const url = `${MENU_URL}?tavolo=${encodeURIComponent(x.val)}`;
-        const src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(url)}`;
+      box.innerHTML = list.map((o) => {
+        const cls = o.status === 'Servito' ? 'servito' : (o.status === 'In preparazione' ? 'prep' : '');
+        const itemsHtml = (o.items || []).map((i) => `<li><strong>${i.qty}×</strong> ${i.name} — ${euro(i.price * i.qty)}</li>`).join('');
         return `
-          <div class="qr-card">
-            <div style="font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--oro);">${x.sala}</div>
-            <img src="${src}" alt="QR ${x.label}" />
-            <div style="font-weight:800;color:var(--campari);">${x.label}</div>
+          <div class="order-card ${cls}">
+            <div class="order-top">
+              <div><strong>#${o.id || o.key.slice(-4)}</strong> • <strong>${o.table || 'Bancone'}</strong> <span style="font-size:12px;color:var(--muted);">(${o.time || ''})</span></div>
+              <span style="font-size:12px;font-weight:900;">${o.status || 'Nuovo'} • ${euro(o.total)}</span>
+            </div>
+            <ul class="order-items">${itemsHtml}</ul>
+            ${o.notes ? `<div style="font-size:12px;color:var(--bordeaux);font-weight:700;">Note: ${o.notes}</div>` : ''}
+            <div class="order-actions">
+              <button class="btn-prep" type="button" onclick="setOrderStatus('${o.key}','In preparazione')">In prep.</button>
+              <button class="btn-done" type="button" onclick="setOrderStatus('${o.key}','Servito')">Servito</button>
+              <button class="btn-del" type="button" onclick="deleteOrder('${o.key}')">Elimina</button>
+            </div>
           </div>
         `;
       }).join('');
     }
 
-    async function pollOrders() {
-      try {
-        const res = await fetch(`${DB_ROOT}.json`);
-        if (!res.ok) throw new Error('HTTP');
-        const data = await res.json();
-        const list = data ? Object.entries(data).map(([key, val]) => ({ key, ...val })) : [];
-        list.sort((a, b) => Number(b.createdAt || b.id || 0) - Number(a.createdAt || a.id || 0));
-
-        const nextKeys = new Set(list.map((o) => o.key));
-        const hasNew = !firstLoad && list.some((o) => o.status === 'Nuovo' && !knownKeys.has(o.key));
-        knownKeys = nextKeys;
-        firstLoad = false;
-        orders = list;
-
-        renderOrders();
-        if (!document.getElementById('secMap').classList.contains('hidden')) renderMap();
-        if (hasNew) playBeep();
-      } catch (_) {
-        document.getElementById('stats').textContent = 'Errore lettura Firebase (controlla regole)';
-      }
+    function renderRooms() {
+      const busyTables = new Set(
+        orders.filter((o) => o.status !== 'Servito').map((o) => String(o.table || ''))
+      );
+      document.getElementById('roomsList').innerHTML = ROOMS.map((r) => `
+        <div class="room-box">
+          <strong>${r.name}</strong>
+          <div class="tables-grid">
+            ${r.tables.map((t) => {
+              const label = `${r.name} • Tavolo ${t}`;
+              const isBusy = [...busyTables].some((x) => x.includes(`Tavolo ${t}`) || x === t);
+              return `<div class="table-chip ${isBusy ? 'busy' : ''}">T${t}</div>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
     }
 
-    document.getElementById('tabOrders').onclick = () => setTab('Orders');
-    document.getElementById('tabMap').onclick = () => setTab('Map');
-    document.getElementById('tabQr').onclick = () => setTab('Qr');
-    document.getElementById('btnSound').onclick = (e) => {
-      soundOn = !soundOn;
-      e.target.textContent = soundOn ? 'Suono: ON' : 'Suono: OFF';
-      if (soundOn) playBeep();
-      else stopBeep();
-    };
-    document.getElementById('btnClear').onclick = async () => {
-      const toDelete = orders.filter((o) => o.status === 'Servito');
-      await Promise.all(toDelete.map((o) => fetch(`${DB_ROOT}/${o.key}.json`, { method: 'DELETE' })));
-      await pollOrders();
-    };
-    document.getElementById('btnTest').onclick = async () => {
-      await fetch(`${DB_ROOT}.json`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          id: String(Date.now()).slice(-4),
-          createdAt: Date.now(),
-          table: 'SALA TV • Tavolo 1',
-          time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
-          items: [{ name: 'Campari con prosecco', qty: 2, price: 4.00 }],
-          notes: 'Prova cassa',
-          total: 8.00,
-          status: 'Nuovo'
-        })
-      });
-      await pollOrders();
+    window.setFilter = (s) => { filterStatus = s; renderOrders(); };
+
+    window.setOrderStatus = async (key, status) => {
+      orders = orders.map((o) => (o.key === key ? { ...o, status } : o));
+      renderOrders();
+      renderRooms();
+      try {
+        await fetch(DB_ORDERS_URL.replace('.json', `/${key}.json`), {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status })
+        });
+      } catch (_) {}
     };
 
-    pollOrders();
-    setInterval(pollOrders, 2000);
+    window.deleteOrder = async (key) => {
+      orders = orders.filter((o) => o.key !== key);
+      renderOrders();
+      renderRooms();
+      try {
+        await fetch(DB_ORDERS_URL.replace('.json', `/${key}.json`), { method: 'DELETE' });
+      } catch (_) {}
+    };
+
+    document.getElementById('soundBtn').onclick = (e) => {
+      soundOn = !soundOn;
+      e.target.textContent = soundOn ? 'Suono: ON' : 'Suono: OFF';
+      e.target.classList.toggle('sound-on', soundOn);
+      if (soundOn) playSiren();
+    };
+
+    document.getElementById('testBtn').onclick = async () => {
+      const sample = {
+        id: String(Date.now()).slice(-4),
+        createdAt: Date.now(),
+        table: 'SALA TV • Tavolo 2',
+        time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
+        items: [{ name: 'Campari con prosecco', qty: 2, price: 4.00 }],
+        notes: 'Ordine di prova',
+        total: 8.00,
+        status: 'Nuovo'
+      };
+      playSiren();
+      try {
+        await fetch(DB_ORDERS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(sample)
+        });
+        fetchOrders();
+      } catch (_) {}
+    };
+
+    document.getElementById('clearDoneBtn').onclick = async () => {
+      const done = orders.filter((o) => o.status === 'Servito');
+      orders = orders.filter((o) => o.status !== 'Servito');
+      renderOrders();
+      for (const o of done) {
+        try { await fetch(DB_ORDERS_URL.replace('.json', `/${o.key}.json`), { method: 'DELETE' }); } catch (_) {}
+      }
+    };
+
+    document.getElementById('tabOrders').onclick = () => {
+      document.getElementById('viewOrders').classList.remove('hidden');
+      document.getElementById('viewRooms').classList.add('hidden');
+      document.getElementById('tabOrders').classList.add('active');
+      document.getElementById('tabRooms').classList.remove('active');
+    };
+    document.getElementById('tabRooms').onclick = () => {
+      document.getElementById('viewOrders').classList.add('hidden');
+      document.getElementById('viewRooms').classList.remove('hidden');
+      document.getElementById('tabRooms').classList.add('active');
+      document.getElementById('tabOrders').classList.remove('active');
+      renderRooms();
+    };
+
+    async function fetchOrders() {
+      try {
+        const res = await fetch(DB_ORDERS_URL);
+        if (!res.ok) return;
+        const data = await res.json();
+        const list = data ? Object.entries(data).map(([key, val]) => ({ key, ...val })) : [];
+        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        const newKeys = list.filter((o) => o.status === 'Nuovo' && !knownKeys.has(o.key));
+        knownKeys = new Set(list.map((o) => o.key));
+        orders = list;
+        if (!firstLoad && newKeys.length) playSiren();
+        firstLoad = false;
+        renderOrders();
+        renderRooms();
+      } catch (_) {}
+    }
+
+    fetchOrders();
+    setInterval(fetchOrders, 4000);
   </script>
 </body>
 </html>
