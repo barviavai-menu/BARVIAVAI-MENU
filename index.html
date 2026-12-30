@@ -271,7 +271,7 @@
         { sala: 'BANCONE', label: 'Bancone', val: 'bancone' }
       ];
       document.getElementById('qrBox').innerHTML = targets.map((x) => {
-        const url = `${MENU_URL}?tavolo=${encodeURIComponent(x.val)}`;
+        const MENU_URL = 'https://barviavai-menu.github.io/menu.html/';
         const src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(url)}`;
         return `
           <div class="qr-card">
