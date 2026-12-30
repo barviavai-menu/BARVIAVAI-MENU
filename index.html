@@ -48,12 +48,6 @@
       align-items: center;
       justify-content: center;
     }
-    .logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 18px;
-    }
     h1 { margin: 0; font-size: 22px; letter-spacing: .09em; font-weight: 900; }
     .sub { margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--oro-bright); }
     .info { margin-top: 4px; font-size: 12px; color: rgba(255, 249, 240, 0.9); }
@@ -176,7 +170,25 @@
 <body>
   <header>
     <div class="logo-wrap">
-      <img src="./logo-bar-via-vai.png" alt="Logo Bar Via Vai" />
+      <svg viewBox="0 0 140 140" width="100%" height="100%" role="img" aria-label="Logo Bar Via Vai">
+        <defs>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFE29A" />
+            <stop offset="55%" stop-color="#D4A437" />
+            <stop offset="100%" stop-color="#9A6B16" />
+          </linearGradient>
+        </defs>
+        <circle cx="70" cy="70" r="62" fill="none" stroke="url(#goldGrad)" stroke-width="5" stroke-dasharray="310 50" />
+        <path d="M58 30 Q54 21 60 14 M70 28 Q66 18 72 11 M82 30 Q78 21 84 14" fill="none" stroke="url(#goldGrad)" stroke-width="3.2" stroke-linecap="round" />
+        <path d="M47 36 H93 L88 53 Q86 60 70 60 Q54 60 52 53 Z" fill="#241208" stroke="url(#goldGrad)" stroke-width="2.5" />
+        <ellipse cx="70" cy="63" rx="24" ry="4" fill="url(#goldGrad)" />
+        <text x="70" y="81" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="900" letter-spacing="3" fill="#241208">BAR</text>
+        <text x="70" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="900" letter-spacing="1.5" fill="url(#goldGrad)" stroke="#241208" stroke-width="0.6">VIA VAI</text>
+        <path d="M46 106 H62 L58 118 Q54 122 50 118 Z" fill="#C83228" stroke="#241208" stroke-width="1.8" />
+        <path d="M54 118 V128 M47 128 H61" stroke="#241208" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M78 106 H94 L86 118 Z" fill="#FBF7F2" stroke="#241208" stroke-width="1.8" />
+        <path d="M86 118 V128 M79 128 H93" stroke="#241208" stroke-width="2.2" stroke-linecap="round" />
+      </svg>
     </div>
     <h1>BAR VIA VAI</h1>
     <div class="sub">Gestione Comande • Cassa &amp; Camerieri</div>
@@ -321,7 +333,6 @@
           <strong>${r.name}</strong>
           <div class="tables-grid">
             ${r.tables.map((t) => {
-              const label = `${r.name} • Tavolo ${t}`;
               const isBusy = [...busyTables].some((x) => x.includes(`Tavolo ${t}`) || x === t);
               return `<div class="table-chip ${isBusy ? 'busy' : ''}">T${t}</div>`;
             }).join('')}
